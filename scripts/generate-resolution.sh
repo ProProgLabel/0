@@ -119,7 +119,7 @@ pandoc "$SUBSTITUTED_MD" \
     --from=markdown \
     --to=pdf \
     --pdf-engine=xelatex \
-    --template="$PANDOC_TEMPLATES_DIR/korean-contract.latex" \
+    --template="$PANDOC_TEMPLATES_DIR/korean-resolution.latex" \
     --metadata-file="$RESOLUTION_DIR/resolution.yaml" \
     --output="$OUTPUT_PDF" \
     --verbose

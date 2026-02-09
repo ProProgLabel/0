@@ -111,7 +111,7 @@ $endif$
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small $title$}
-\fancyhead[R]{\small 계약번호: $contract.number$}
+\fancyhead[R]{\small 문서번호: $document.id$}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
@@ -182,12 +182,8 @@ $body$
 % ============================================================
 \vspace{3em}
 \noindent
+\textbf{본 계약은 상기 부속 문서를 모두 포함한다.}
 \textbf{상기 계약을 증명하기 위하여 계약서 2부를 작성하고, 각각 서명(또는 기명날인)한 후 각자 1부씩 보관한다.}
-
-\vspace{2em}
-\begin{center}
-\textbf{\large $date$}
-\end{center}
 
 \vspace{2em}
 \begin{minipage}[t]{0.45\textwidth}
@@ -201,11 +197,14 @@ $body$
 \hfill
 \begin{minipage}[t]{0.45\textwidth}
 \textbf{을 (빌더)}\\[1em]
-성명: $builder.name$\\
-서명: \hspace{6em} (인)\\
+성명: $builder.name$ \hspace{2em} (인)\\
 주소: $builder.address$\\
 전화: $builder.phone$\\
-주민등록번호: $builder.business_number$
 \end{minipage}
+
+\vspace{3em}
+\begin{center}
+\textbf{\large $document.date$}
+\end{center}
 
 \end{document}

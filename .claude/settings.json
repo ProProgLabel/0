@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(make:*)",
-      "Bash(printf:*)"
+      "Bash(printf:*)",
+      "Bash(pdftotext:*)"
     ]
   }
 }

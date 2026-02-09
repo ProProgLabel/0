@@ -2,55 +2,57 @@
 
 **Markdown + Pandoc + YAML**을 활용한 버전 관리 가능한 계약서 생성 시스템
 
-## 🎯 개요
+## 개요
 
 이 프로젝트는 **ProProg 레이블 솔로프레너 계약서(PLSA)**와 관련 문서들을 **Git으로 버전 관리**하면서, **YAML 변수**로 쉽게 커스터마이징하여 **PDF 계약서**를 생성할 수 있는 시스템입니다.
 
-### ✨ 특징
+### 특징
 
-- ✅ **Markdown 소스**: 읽기 쉽고 Git으로 변경 이력 추적 가능
-- ✅ **YAML 변수화**: 계약마다 달라지는 값을 YAML 파일로 관리
-- ✅ **PDF 자동 생성**: `make sample` 한 번으로 완성된 PDF 생성
-- ✅ **한글 지원**: XeLaTeX + Noto Sans KR 폰트로 깔끔한 한글 렌더링
-- ✅ **모듈화**: 전문, PLSA 본문, Project Annex를 독립적으로 생성 가능
+- **Markdown 소스**: 읽기 쉽고 Git으로 변경 이력 추적 가능
+- **YAML 변수화**: 계약마다 달라지는 값을 YAML 파일로 관리
+- **한글 조사 자동 처리**: 종성에 따라 을/를, 이/가 등 조사 자동 선택
+- **PDF 자동 생성**: `make sample` 한 번으로 완성된 PDF 생성
+- **한글 지원**: XeLaTeX + Noto Sans CJK KR 폰트로 깔끔한 한글 렌더링
+- **문서 분리**: PLSA 계약서와 주주결의서를 독립적으로 생성
 
 ---
 
-## 📁 프로젝트 구조
+## 프로젝트 구조
 
 ```
 .
-├── templates/                      # 마크다운 템플릿 (YAML 변수 사용)
-│   ├── 01-frontmatter.md          # 계약 전문 (Front Matter)
-│   ├── 02-plsa-body.md            # PLSA 본문
-│   ├── 03-project-annex.md        # 프로젝트 합의서
-│   ├── 04-shareholder-resolution.md  # 주주결의서
-│   └── 05-operating-guide.md      # 운영 가이드
+├── templates/                         # 마크다운 템플릿 ($변수$ 사용)
+│   ├── 01-frontmatter.md             # 계약 전문 (Front Matter)
+│   ├── 02-plsa-body.md               # PLSA 본문
+│   ├── 03-project-annex.md           # 프로젝트 부속 합의서
+│   ├── 04-shareholder-resolution.md  # 주주결의서 (별도 생성)
+│   ├── 05-operating-guide.md         # 운영 가이드
+│   └── 06-nda.md                     # 비밀유지계약서 (NDA)
 │
-├── contracts/                      # 실제 계약 인스턴스
-│   └── sample/                    # 샘플 계약
-│       ├── contract.yaml          # 계약 변수 (이름, 날짜, 금액 등)
-│       └── generated/             # 생성된 PDF 파일
-│           ├── contract-full.pdf  # 전체 통합본
-│           ├── 00-frontmatter.pdf
-│           ├── 01-plsa-body.pdf
-│           └── 02-project-annex.pdf
+├── contracts/                         # 실제 계약 인스턴스
+│   └── sample/
+│       ├── solopreneur-contract.yaml             # PLSA 계약 변수
+│       ├── resolution.yaml           # 주주결의서 변수
+│       └── generated/                # 생성된 PDF 파일
+│           ├── solopreneur-contract-full.pdf     # PLSA 통합본 (전문+본문+Annex+NDA)
+│           └── shareholder-resolution.pdf  # 주주결의서
 │
-├── pandoc/                         # Pandoc 관련 파일
-│   └── templates/
-│       └── korean-contract.latex  # 한글 지원 LaTeX 템플릿
+├── pandoc/templates/
+│   └── korean-contract.latex         # 한글 지원 LaTeX 템플릿
 │
 ├── scripts/
-│   └── generate.sh                # PDF 생성 스크립트
+│   ├── generate.sh                   # PLSA 계약서 생성
+│   ├── generate-resolution.sh        # 주주결의서 생성
+│   └── substitute_vars.py           # YAML 변수 치환 + 조사 처리
 │
-└── Makefile                        # 빌드 자동화
+└── Makefile                           # 빌드 자동화
 ```
 
 ---
 
-## 🚀 빠른 시작
+## 빠른 시작
 
-### 1️⃣ 필수 도구 설치
+### 1. 필수 도구 설치
 
 #### Ubuntu/Debian
 ```bash
@@ -63,46 +65,53 @@ brew install pandoc
 brew install --cask mactex  # 또는 basictex
 ```
 
-#### Windows
-- [Pandoc 설치](https://pandoc.org/installing.html)
-- [MiKTeX 설치](https://miktex.org/download)
-
-### 2️⃣ 설치 확인
+### 2. 설치 확인
 ```bash
 make check
 ```
 
-### 3️⃣ 샘플 계약서 생성
+### 3. 샘플 계약서 생성
 ```bash
-make sample
+make sample              # PLSA 계약서 (전문+본문+Annex+NDA)
+make sample-resolution   # 주주결의서
 ```
 
-생성된 파일 위치: `contracts/sample/generated/contract-full.pdf`
+생성된 파일:
+- `contracts/sample/generated/solopreneur-contract-full.pdf`
+- `contracts/sample/generated/shareholder-resolution.pdf`
 
 ---
 
-## 📝 새 계약서 만들기
+## 새 계약서 만들기
 
 ### 1단계: 계약 폴더 생성
 ```bash
 mkdir -p contracts/john-doe
 ```
 
-### 2단계: contract.yaml 작성
+### 2단계: YAML 파일 작성
 ```bash
-cp contracts/sample/contract.yaml contracts/john-doe/contract.yaml
+cp contracts/sample/solopreneur-contract.yaml contracts/john-doe/solopreneur-contract.yaml
+cp contracts/sample/resolution.yaml contracts/john-doe/resolution.yaml
 ```
 
-`contracts/john-doe/contract.yaml`을 열어서 값 수정:
+`contracts/john-doe/solopreneur-contract.yaml`을 열어서 값 수정:
 
 ```yaml
 contract:
   number: "OTG-PLSA-2026-002"
-  date: "2026년 2월 15일"
+  date: "2026년 3월 1일"
+
+company:
+  name: "주식회사 온더그라운드"
+  representative: "박주형"
+  business_number: "123-45-67890"
+  address: "경기 하남시 ..."
+  phone: "02-1234-5678"
 
 builder:
   name: "이솔로"
-  resident_number: "900101-*******"
+  business_number: "000-00-00000"
   address: "서울특별시 마포구..."
   phone: "010-9876-5432"
   email: "solopreneur@example.com"
@@ -110,13 +119,16 @@ builder:
 project:
   name: "AI 챗봇 개발 프로젝트"
   tier: 1
+  tier_description: "Standard"
   start_date: "2026년 3월 1일"
   end_date: "2026년 8월 31일"
+  deliverables: "챗봇 MVP 개발, 배포"
 
 finance:
   advance:
     total: 5000000
     risk_premium: 10
+    description: "서버비, API 사용료 등"
   revenue_share:
     builder: 80
     company: 20
@@ -124,96 +136,95 @@ finance:
 
 ### 3단계: PDF 생성
 ```bash
-./scripts/generate.sh john-doe
+./scripts/generate.sh john-doe             # PLSA 계약서
+./scripts/generate-resolution.sh john-doe   # 주주결의서 (필요 시)
 ```
-
-생성된 파일: `contracts/john-doe/generated/contract-full.pdf`
 
 ---
 
-## 🔧 커스터마이징
+## 템플릿 변수 문법
 
-### 템플릿 수정
+### 기본 변수 치환
 
-템플릿 파일들은 `templates/` 디렉토리에 있습니다:
-
-- **`01-frontmatter.md`**: 계약 전문 (요약 정보)
-- **`02-plsa-body.md`**: PLSA 본문 (법적 조항)
-- **`03-project-annex.md`**: 프로젝트별 합의서
-- **`04-shareholder-resolution.md`**: 주주 결의서
-- **`05-operating-guide.md`**: 운영 가이드 (참고용)
-
-### YAML 변수 사용법
-
-템플릿에서 변수는 이중 중괄호로 표시됩니다:
+템플릿에서 `$` 기호로 YAML 경로를 감싸면 값으로 치환됩니다:
 
 ```markdown
-**회사명**: {{company.name}}
-**프로젝트명**: {{project.name}}
-**선지출 금액**: {{finance.advance.total}}원
+**회사명**: $company.name$
+**프로젝트명**: $project.name$
+**선지출 금액**: $finance.advance.total$원
 ```
 
-### LaTeX 템플릿 수정
+### 기본값 (default)
 
-PDF 스타일을 변경하려면 `pandoc/templates/korean-contract.latex`를 수정하세요.
+변수가 없을 때 사용할 기본값을 지정할 수 있습니다:
+
+```markdown
+$project.note | default: "특이사항 없음"$
+```
+
+### 한글 조사 필터
+
+종성 유무에 따라 조사를 자동으로 선택합니다:
+
+```markdown
+$company.representative | with$ 회사 간의   → "박주형과 회사 간의"
+$company.representative | subj$ 개인 자격    → "박주형이 개인 자격"
+$builder.name | obj$ 대리인으로 선정          → "이솔로를 대리인으로 선정"
+```
+
+| 필터 | 종성 O | 종성 X | 용도 |
+|------|--------|--------|------|
+| `obj` | 을 | 를 | 목적격 |
+| `subj` | 이 | 가 | 주격 |
+| `topic` | 은 | 는 | 보조사 |
+| `with` | 과 | 와 | 접속 |
+| `dir` | 으로 | 로 | 방향 (ㄹ받침 특수처리) |
+| `voc` | 아 | 야 | 호격 |
+| `subj_be` | 이 | (없음) | 서술격 (이다/다) |
 
 ---
 
-## 📋 Makefile 명령어
+## Makefile 명령어
 
 | 명령어 | 설명 |
 |--------|------|
 | `make help` | 도움말 표시 |
-| `make sample` | 샘플 계약서 생성 |
+| `make sample` | 샘플 PLSA 계약서 생성 |
+| `make sample-resolution` | 샘플 주주결의서 생성 |
 | `make clean` | 생성된 PDF 파일 삭제 |
 | `make check` | 필수 도구 설치 확인 |
 | `make install-deps` | 필수 도구 설치 (Ubuntu/Debian) |
 
 ---
 
-## 📚 문서 구성
+## 문서 구성
 
-### 전문 (Front Matter)
-- 계약 당사자 정보
-- 프로젝트 개요
-- 재무 조건 (선지출, 수익 배분)
-- 정산 일정
-- 보증 및 보험
-- 지식재산권
-- 분쟁 해결
+### solopreneur-contract-full.pdf (PLSA 통합본)
 
-### PLSA 본문
-- 제1장: 총칙
-- 제2장: 프로젝트 유형 및 선별
-- 제3장: 선지출 및 회수
-- 제4장: 수익 정산
-- 제4장2: 공개 참여 제도
-- 제5장: 지식재산권 및 독립성
-- 제6장: 기타
+다음 템플릿을 순서대로 결합하여 하나의 PDF로 생성합니다:
 
-### Project Annex
-- 프로젝트 개요
-- 선지출 및 예산
-- 수익 배분
-- 특약 사항
-- 서명란
+1. **전문 (01-frontmatter.md)**: 계약 당사자, 프로젝트 개요, 재무 조건
+2. **PLSA 본문 (02-plsa-body.md)**: 총칙, 프로젝트 유형, 선지출/회수, 수익 정산, 지식재산권 등
+3. **Project Annex (03-project-annex.md)**: 프로젝트별 합의서, 예산, 수익 배분, 서명란
+4. **NDA (06-nda.md)**: 비밀유지계약서 (별첨)
+
+### shareholder-resolution.pdf (주주결의서)
+
+- **04-shareholder-resolution.md**: 자기거래 승인 결의서 (사내이사가 솔로프레너로 참여 시 필요)
+- `resolution.yaml`을 별도로 사용하여 독립 생성
 
 ---
 
-## 🔍 트러블슈팅
+## 트러블슈팅
 
 ### 한글이 깨져서 나옵니다
 ```bash
-# Noto Sans KR 폰트 설치 (Ubuntu/Debian)
+# Noto Sans CJK KR 폰트 설치 (Ubuntu/Debian)
 sudo apt-get install fonts-noto-cjk fonts-noto-cjk-extra
-
-# macOS
-brew install font-noto-sans-cjk
 ```
 
 ### XeLaTeX 에러
 ```bash
-# texlive 재설치
 sudo apt-get install --reinstall texlive-xetex texlive-lang-korean
 ```
 
@@ -225,28 +236,4 @@ pandoc --version
 
 ---
 
-## 🤝 기여 가이드
-
-1. 이 저장소를 Fork합니다
-2. 새 브랜치를 만듭니다 (`git checkout -b feature/amazing-feature`)
-3. 변경사항을 커밋합니다 (`git commit -m 'Add some amazing feature'`)
-4. 브랜치에 Push합니다 (`git push origin feature/amazing-feature`)
-5. Pull Request를 생성합니다
-
----
-
-## 📄 라이선스
-
-이 프로젝트는 내부 사용을 목적으로 합니다.
-
----
-
-## 💡 참고
-
-- [Pandoc 공식 문서](https://pandoc.org/MANUAL.html)
-- [YAML 문법](https://yaml.org/spec/1.2.2/)
-- [XeLaTeX 가이드](https://www.overleaf.com/learn/latex/XeLaTeX)
-
----
-
-**Made with ❤️ by On The Ground**
+**Made with by On The Ground**

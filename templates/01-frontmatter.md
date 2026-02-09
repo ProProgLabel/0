@@ -1,9 +1,8 @@
 # ProProg 레이블 솔로프레너 계약서 (PLSA)
 
-**계약번호**: $contract.number$
-**계약일자**: $contract.date$
+본 문서는 ProProg Label Solopreneur Agreement(이하 "본 계약") 및 그 부속 합의서들의 일부를 구성하며, 단독으로는 어떠한 계약상 권리·의무도 발생시키지 아니한다.
 
-본 문서는 ProProg Label Solopreneur Agreement(이하 "본계약") 및 그 부속 합의서들의 일부를 구성하며, 단독으로는 어떠한 계약상 권리·의무도 발생시키지 아니한다.
+본 계약의 식별번호는 상기 문서번호로 한다.
 
 
 ---
@@ -17,9 +16,8 @@
 - **주소**: $company.address$
 - **전화번호**: $company.phone$
 
-### 을 (빌더/솔로프레너)
+### 을 (빌더)
 - **성명**: $builder.name$
-- **사업자등록번호**: $builder.business_number$
 - **주소**: $builder.address$
 - **전화번호**: $builder.phone$
 - **이메일**: $builder.email$
@@ -41,9 +39,7 @@
 ## 재무 조건
 
 ◇ **선지출(Advance)**
-- 총 선지출 한도: $finance.advance.total$원
-- 리스크 프리미엄: $finance.advance.risk_premium$%
-- 회수 대상 금액: $finance.advance.total_with_premium$원
+총 선지출 한도는 $finance.advance.total$원으로 구체적 금액은 프로젝트 부속 합의서에 따른다
 
 ◇ **수익 배분(Revenue Share)**
 
@@ -55,15 +51,8 @@
 ◇ **정산 주기 및 지급 일정**
 
 - 정산 방법: 분기별 또는 프로젝트 완료 시
-- 상세 일정은 YAML 파일 참조
+-  정산 시점, 지급 절차 및 세부 일정은 회사의 내부 운영 기준에 따라 정한다. 단, 회사는 정산 대상 금액을 임의로 보류하거나 부당하게 지연하여서는 아니된다.
 
----
-
-## 보증 및 보험
-
-◇ **계약이행보증금**: $guarantees.performance_bond | default: "면제"$
-
-※ PLSA 제45조에 따라 운영진 참여 프로젝트는 면제 가능
 
 ---
 
@@ -77,31 +66,16 @@
 
 ---
 
-## 기타 조건
-
-◇ **지연이자율**: $rates.late_interest$% (연)
-
-◇ **지체상금율**: $rates.penalty$% (일)
-
-◇ **하자담보책임기간**: $warranty.period | default: "해당 없음"$
-
-◇ **비밀유지 의무**: PLSA 제46조 및 별첨 비밀유지계약서 적용
-
-◇ **분쟁 해결**:
-1. 1차: 당사자 간 협의
-2. 2차: $dispute.court | default: "서울중앙지방법원"$ 관할
-
----
-
 ## 계약 문서 구성
 
 본 계약은 다음 문서들로 구성되며, 모두 동일한 효력을 가진다:
 
 1. **본 계약 전문** (Front Matter)
 2. **PLSA 본문** (ProProg Label Solopreneur Agreement)
-3. **프로젝트 합의서** (Project Annex)
-4. **운영 가이드** (참고용)
-5. **별첨: 비밀유지계약서**
+3. **프로젝트 부속 합의서** (Project Annex)
+4. **별첨: 비밀유지계약서**
+
+※ 참고: 'ProProg 운영 가이드'는 본 계약의 해석 및 운영을 돕기 위한 **내부 지침(Policy)**이며, 본 계약의 효력에 우선하지 아니한다. 회사는 운영 가이드를 합리적인 범위 내에서 개정할 수 있으며, 이를 빌더에게 통지한다.
 
 ---
 

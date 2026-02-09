@@ -59,9 +59,9 @@ if [ ! -d "$CONTRACT_DIR" ]; then
     exit 1
 fi
 
-# contract.yaml 존재 확인
-if [ ! -f "$CONTRACT_DIR/contract.yaml" ]; then
-    print_error "contract.yaml 파일이 존재하지 않습니다: $CONTRACT_DIR/contract.yaml"
+# solopreneur-contract.yaml 존재 확인
+if [ ! -f "$CONTRACT_DIR/solopreneur-contract.yaml" ]; then
+    print_error "solopreneur-contract.yaml 파일이 존재하지 않습니다: $CONTRACT_DIR/solopreneur-contract.yaml"
     exit 1
 fi
 
@@ -106,9 +106,11 @@ printf "\n\\clearpage\n\n" >> "$COMBINED_MD"
 cat "$TEMPLATES_DIR/02-plsa-body.md" >> "$COMBINED_MD"
 printf "\n\\clearpage\n\n" >> "$COMBINED_MD"
 cat "$TEMPLATES_DIR/03-project-annex.md" >> "$COMBINED_MD"
+printf "\n\\\\clearpage\n\n" >> "$COMBINED_MD"
+cat "$TEMPLATES_DIR/06-nda.md" >> "$COMBINED_MD"
 
-# 주주결의서가 필요한 경우 추가
-# (contract.yaml의 requires_shareholder_resolution 값 확인은 Pandoc이 처리)
+# 주의: 주주결의서는 별도 스크립트(generate-resolution.sh)로 생성합니다.
+# PLSA 계약서와 주주결의서는 문서번호가 다르므로 분리되었습니다.
 
 print_success "마크다운 결합 완료: $COMBINED_MD"
 
@@ -118,7 +120,7 @@ print_success "마크다운 결합 완료: $COMBINED_MD"
 print_info "YAML 변수 치환 중..."
 
 SUBSTITUTED_MD="$TEMP_DIR/substituted.md"
-python3 "$SCRIPTS_DIR/substitute_vars.py" "$CONTRACT_DIR/contract.yaml" "$COMBINED_MD" > "$SUBSTITUTED_MD"
+python3 "$SCRIPTS_DIR/substitute_vars.py" "$CONTRACT_DIR/solopreneur-contract.yaml" "$COMBINED_MD" > "$SUBSTITUTED_MD"
 
 if [ $? -eq 0 ]; then
     print_success "변수 치환 완료"
@@ -132,14 +134,14 @@ fi
 # ============================================================
 print_info "PDF 생성 중... (이 과정은 시간이 걸릴 수 있습니다)"
 
-OUTPUT_PDF="$OUTPUT_DIR/contract-full.pdf"
+OUTPUT_PDF="$OUTPUT_DIR/solopreneur-contract-full.pdf"
 
 pandoc "$SUBSTITUTED_MD" \
     --from=markdown \
     --to=pdf \
     --pdf-engine=xelatex \
-    --template="$PANDOC_TEMPLATES_DIR/korean-contract.latex" \
-    --metadata-file="$CONTRACT_DIR/contract.yaml" \
+    --template="$PANDOC_TEMPLATES_DIR/korean-plsa.latex" \
+    --metadata-file="$CONTRACT_DIR/solopreneur-contract.yaml" \
     --toc \
     --toc-depth=3 \
     --number-sections \
@@ -159,37 +161,37 @@ fi
 # print_info "개별 문서 생성 중..."
 
 # # 전문만
-# python3 "$SCRIPTS_DIR/substitute_vars.py" "$CONTRACT_DIR/contract.yaml" "$TEMPLATES_DIR/01-frontmatter.md" > "$TEMP_DIR/01-frontmatter-subst.md"
+# python3 "$SCRIPTS_DIR/substitute_vars.py" "$CONTRACT_DIR/solopreneur-contract.yaml" "$TEMPLATES_DIR/01-frontmatter.md" > "$TEMP_DIR/01-frontmatter-subst.md"
 # pandoc "$TEMP_DIR/01-frontmatter-subst.md" \
 #     --from=markdown \
 #     --to=pdf \
 #     --pdf-engine=xelatex \
 #     --template="$PANDOC_TEMPLATES_DIR/korean-contract.latex" \
-#     --metadata-file="$CONTRACT_DIR/contract.yaml" \
+#     --metadata-file="$CONTRACT_DIR/solopreneur-contract.yaml" \
 #     --output="$OUTPUT_DIR/00-frontmatter.pdf"
 # print_success "전문 PDF 생성: $OUTPUT_DIR/00-frontmatter.pdf"
 
 # # PLSA 본문만
-# python3 "$SCRIPTS_DIR/substitute_vars.py" "$CONTRACT_DIR/contract.yaml" "$TEMPLATES_DIR/02-plsa-body.md" > "$TEMP_DIR/02-plsa-body-subst.md"
+# python3 "$SCRIPTS_DIR/substitute_vars.py" "$CONTRACT_DIR/solopreneur-contract.yaml" "$TEMPLATES_DIR/02-plsa-body.md" > "$TEMP_DIR/02-plsa-body-subst.md"
 # pandoc "$TEMP_DIR/02-plsa-body-subst.md" \
 #     --from=markdown \
 #     --to=pdf \
 #     --pdf-engine=xelatex \
 #     --template="$PANDOC_TEMPLATES_DIR/korean-contract.latex" \
-#     --metadata-file="$CONTRACT_DIR/contract.yaml" \
+#     --metadata-file="$CONTRACT_DIR/solopreneur-contract.yaml" \
 #     --toc \
 #     --number-sections \
 #     --output="$OUTPUT_DIR/01-plsa-body.pdf"
 # print_success "PLSA 본문 PDF 생성: $OUTPUT_DIR/01-plsa-body.pdf"
 
 # # Project Annex만
-# python3 "$SCRIPTS_DIR/substitute_vars.py" "$CONTRACT_DIR/contract.yaml" "$TEMPLATES_DIR/03-project-annex.md" > "$TEMP_DIR/03-project-annex-subst.md"
+# python3 "$SCRIPTS_DIR/substitute_vars.py" "$CONTRACT_DIR/solopreneur-contract.yaml" "$TEMPLATES_DIR/03-project-annex.md" > "$TEMP_DIR/03-project-annex-subst.md"
 # pandoc "$TEMP_DIR/03-project-annex-subst.md" \
 #     --from=markdown \
 #     --to=pdf \
 #     --pdf-engine=xelatex \
 #     --template="$PANDOC_TEMPLATES_DIR/korean-contract.latex" \
-#     --metadata-file="$CONTRACT_DIR/contract.yaml" \
+#     --metadata-file="$CONTRACT_DIR/solopreneur-contract.yaml" \
 #     --output="$OUTPUT_DIR/02-project-annex.pdf"
 # print_success "Project Annex PDF 생성: $OUTPUT_DIR/02-project-annex.pdf"
 
@@ -200,7 +202,7 @@ print_success "=================================="
 print_success "모든 문서 생성 완료!"
 print_success "=================================="
 print_info "출력 위치: $OUTPUT_DIR"
-print_info "- contract-full.pdf (전체 통합본)"
+print_info "- solopreneur-contract-full.pdf (전체 통합본)"
 print_info "- 00-frontmatter.pdf (전문만)"
 print_info "- 01-plsa-body.pdf (PLSA 본문만)"
 print_info "- 02-project-annex.pdf (Project Annex만)"
