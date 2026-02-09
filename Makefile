@@ -2,7 +2,7 @@
 # ProProg 계약서 생성 Makefile
 # ============================================================
 
-.PHONY: help sample clean install-deps check
+.PHONY: help sample sample-resolution clean install-deps check
 
 # 기본 타겟: help 메시지 표시
 help:
@@ -11,23 +11,32 @@ help:
 	@echo "============================================================"
 	@echo ""
 	@echo "사용법:"
-	@echo "  make sample         - 샘플 계약서 생성"
-	@echo "  make clean          - 생성된 파일 정리"
-	@echo "  make check          - 필수 도구 설치 확인"
-	@echo "  make install-deps   - 필수 도구 설치 (Ubuntu/Debian)"
+	@echo "  make sample              - 샘플 PLSA 계약서 생성"
+	@echo "  make sample-resolution   - 샘플 주주결의서 생성"
+	@echo "  make clean               - 생성된 파일 정리"
+	@echo "  make check               - 필수 도구 설치 확인"
+	@echo "  make install-deps        - 필수 도구 설치 (Ubuntu/Debian)"
 	@echo ""
-	@echo "커스텀 계약서 생성:"
-	@echo "  ./scripts/generate.sh [계약명]"
+	@echo "커스텀 문서 생성:"
+	@echo "  ./scripts/generate.sh [계약명]           - PLSA 계약서 생성"
+	@echo "  ./scripts/generate-resolution.sh [결의서명] - 주주결의서 생성"
 	@echo ""
 	@echo "예시:"
-	@echo "  make sample                    # 샘플 계약서 생성"
-	@echo "  ./scripts/generate.sh john-doe # john-doe 계약서 생성"
+	@echo "  make sample                              # 샘플 계약서 생성"
+	@echo "  make sample-resolution                   # 샘플 주주결의서 생성"
+	@echo "  ./scripts/generate.sh john-doe           # john-doe 계약서 생성"
+	@echo "  ./scripts/generate-resolution.sh john-doe # john-doe 주주결의서 생성"
 	@echo ""
 
 # 샘플 계약서 생성
 sample:
-	@echo "샘플 계약서 생성 중..."
+	@echo "샘플 PLSA 계약서 생성 중..."
 	@./scripts/generate.sh sample
+
+# 샘플 주주결의서 생성
+sample-resolution:
+	@echo "샘플 주주결의서 생성 중..."
+	@./scripts/generate-resolution.sh sample
 
 # 생성된 파일 정리
 clean:

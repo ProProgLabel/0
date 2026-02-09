@@ -1,7 +1,7 @@
 # ProProg 프로젝트 합의서 (Project Annex)
 
 **문서 번호:** $contract.number$-ANNEX
-**관련 본 계약:** $contract.date$ 체결된 ProProg Label Solopreneur Agreement (PLSA)
+**관련 본 계약:** $contract.number$
 
 ---
 

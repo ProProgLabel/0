@@ -23,7 +23,7 @@ $company.name$(이하 "회사")의 주주 전원은 상법 제398조, 제383조 
 ### 거래 개요
 
 - **계약 명칭:** ProProg 레이블 솔로프레너 계약(PLSA)
-- **계약번호:** $contract.number$
+- **계약번호:** $contract.target_contract_number$
 - **거래 당사자:**
   - **갑 (회사):** $company.name$
   - **을 (솔로프레너):** $company.representative$ (주민등록번호: $builder.business_number$)

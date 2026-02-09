@@ -193,23 +193,6 @@ fi
 #     --output="$OUTPUT_DIR/02-project-annex.pdf"
 # print_success "Project Annex PDF 생성: $OUTPUT_DIR/02-project-annex.pdf"
 
-# 주주결의서 (자기거래 승인) - requires_shareholder_resolution이 true인 경우에만 생성
-REQUIRES_RESOLUTION=$(python3 -c "import yaml; data=yaml.safe_load(open('$CONTRACT_DIR/contract.yaml')); print(data.get('requires_shareholder_resolution', False))")
-if [ "$REQUIRES_RESOLUTION" = "True" ]; then
-    print_info "주주 결의서 생성 중... (자기거래 승인)"
-    python3 "$SCRIPTS_DIR/substitute_vars.py" "$CONTRACT_DIR/contract.yaml" "$TEMPLATES_DIR/04-shareholder-resolution.md" > "$TEMP_DIR/04-shareholder-resolution-subst.md"
-    pandoc "$TEMP_DIR/04-shareholder-resolution-subst.md" \
-        --from=markdown \
-        --to=pdf \
-        --pdf-engine=xelatex \
-        --template="$PANDOC_TEMPLATES_DIR/korean-contract.latex" \
-        --metadata-file="$CONTRACT_DIR/contract.yaml" \
-        --output="$OUTPUT_DIR/03-shareholder-resolution.pdf"
-    print_success "주주 결의서 PDF 생성: $OUTPUT_DIR/03-shareholder-resolution.pdf"
-else
-    print_info "주주 결의서 생성 건너뜀 (requires_shareholder_resolution = false)"
-fi
-
 # ============================================================
 # 완료
 # ============================================================
