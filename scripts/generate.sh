@@ -153,45 +153,45 @@ else
     exit 1
 fi
 
-# ============================================================
-# 개별 문서 생성 (선택적)
-# ============================================================
-print_info "개별 문서 생성 중..."
+# # ============================================================
+# # 개별 문서 생성 (선택적)
+# # ============================================================
+# print_info "개별 문서 생성 중..."
 
-# 전문만
-python3 "$SCRIPTS_DIR/substitute_vars.py" "$CONTRACT_DIR/contract.yaml" "$TEMPLATES_DIR/01-frontmatter.md" > "$TEMP_DIR/01-frontmatter-subst.md"
-pandoc "$TEMP_DIR/01-frontmatter-subst.md" \
-    --from=markdown \
-    --to=pdf \
-    --pdf-engine=xelatex \
-    --template="$PANDOC_TEMPLATES_DIR/korean-contract.latex" \
-    --metadata-file="$CONTRACT_DIR/contract.yaml" \
-    --output="$OUTPUT_DIR/00-frontmatter.pdf"
-print_success "전문 PDF 생성: $OUTPUT_DIR/00-frontmatter.pdf"
+# # 전문만
+# python3 "$SCRIPTS_DIR/substitute_vars.py" "$CONTRACT_DIR/contract.yaml" "$TEMPLATES_DIR/01-frontmatter.md" > "$TEMP_DIR/01-frontmatter-subst.md"
+# pandoc "$TEMP_DIR/01-frontmatter-subst.md" \
+#     --from=markdown \
+#     --to=pdf \
+#     --pdf-engine=xelatex \
+#     --template="$PANDOC_TEMPLATES_DIR/korean-contract.latex" \
+#     --metadata-file="$CONTRACT_DIR/contract.yaml" \
+#     --output="$OUTPUT_DIR/00-frontmatter.pdf"
+# print_success "전문 PDF 생성: $OUTPUT_DIR/00-frontmatter.pdf"
 
-# PLSA 본문만
-python3 "$SCRIPTS_DIR/substitute_vars.py" "$CONTRACT_DIR/contract.yaml" "$TEMPLATES_DIR/02-plsa-body.md" > "$TEMP_DIR/02-plsa-body-subst.md"
-pandoc "$TEMP_DIR/02-plsa-body-subst.md" \
-    --from=markdown \
-    --to=pdf \
-    --pdf-engine=xelatex \
-    --template="$PANDOC_TEMPLATES_DIR/korean-contract.latex" \
-    --metadata-file="$CONTRACT_DIR/contract.yaml" \
-    --toc \
-    --number-sections \
-    --output="$OUTPUT_DIR/01-plsa-body.pdf"
-print_success "PLSA 본문 PDF 생성: $OUTPUT_DIR/01-plsa-body.pdf"
+# # PLSA 본문만
+# python3 "$SCRIPTS_DIR/substitute_vars.py" "$CONTRACT_DIR/contract.yaml" "$TEMPLATES_DIR/02-plsa-body.md" > "$TEMP_DIR/02-plsa-body-subst.md"
+# pandoc "$TEMP_DIR/02-plsa-body-subst.md" \
+#     --from=markdown \
+#     --to=pdf \
+#     --pdf-engine=xelatex \
+#     --template="$PANDOC_TEMPLATES_DIR/korean-contract.latex" \
+#     --metadata-file="$CONTRACT_DIR/contract.yaml" \
+#     --toc \
+#     --number-sections \
+#     --output="$OUTPUT_DIR/01-plsa-body.pdf"
+# print_success "PLSA 본문 PDF 생성: $OUTPUT_DIR/01-plsa-body.pdf"
 
-# Project Annex만
-python3 "$SCRIPTS_DIR/substitute_vars.py" "$CONTRACT_DIR/contract.yaml" "$TEMPLATES_DIR/03-project-annex.md" > "$TEMP_DIR/03-project-annex-subst.md"
-pandoc "$TEMP_DIR/03-project-annex-subst.md" \
-    --from=markdown \
-    --to=pdf \
-    --pdf-engine=xelatex \
-    --template="$PANDOC_TEMPLATES_DIR/korean-contract.latex" \
-    --metadata-file="$CONTRACT_DIR/contract.yaml" \
-    --output="$OUTPUT_DIR/02-project-annex.pdf"
-print_success "Project Annex PDF 생성: $OUTPUT_DIR/02-project-annex.pdf"
+# # Project Annex만
+# python3 "$SCRIPTS_DIR/substitute_vars.py" "$CONTRACT_DIR/contract.yaml" "$TEMPLATES_DIR/03-project-annex.md" > "$TEMP_DIR/03-project-annex-subst.md"
+# pandoc "$TEMP_DIR/03-project-annex-subst.md" \
+#     --from=markdown \
+#     --to=pdf \
+#     --pdf-engine=xelatex \
+#     --template="$PANDOC_TEMPLATES_DIR/korean-contract.latex" \
+#     --metadata-file="$CONTRACT_DIR/contract.yaml" \
+#     --output="$OUTPUT_DIR/02-project-annex.pdf"
+# print_success "Project Annex PDF 생성: $OUTPUT_DIR/02-project-annex.pdf"
 
 # 주주결의서 (자기거래 승인) - requires_shareholder_resolution이 true인 경우에만 생성
 REQUIRES_RESOLUTION=$(python3 -c "import yaml; data=yaml.safe_load(open('$CONTRACT_DIR/contract.yaml')); print(data.get('requires_shareholder_resolution', False))")
