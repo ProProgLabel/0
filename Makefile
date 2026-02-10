@@ -2,7 +2,7 @@
 # ProProg 계약서 생성 Makefile
 # ============================================================
 
-.PHONY: help sample sample-resolution clean install-deps check
+.PHONY: help plsa resolution clean install-deps check
 
 # 기본 타겟: help 메시지 표시
 help:
@@ -11,37 +11,44 @@ help:
 	@echo "============================================================"
 	@echo ""
 	@echo "사용법:"
-	@echo "  make sample              - 샘플 PLSA 계약서 생성"
-	@echo "  make sample-resolution   - 샘플 주주결의서 생성"
-	@echo "  make clean               - 생성된 파일 정리"
-	@echo "  make check               - 필수 도구 설치 확인"
-	@echo "  make install-deps        - 필수 도구 설치 (Ubuntu/Debian)"
-	@echo ""
-	@echo "커스텀 문서 생성:"
-	@echo "  ./scripts/generate.sh [계약명]           - PLSA 계약서 생성"
-	@echo "  ./scripts/generate-resolution.sh [결의서명] - 주주결의서 생성"
+	@echo "  make plsa <yaml 경로>          - PLSA 계약서 생성"
+	@echo "  make resolution <yaml 경로>    - 주주결의서 생성"
+	@echo "  make clean                     - 생성된 파일 정리"
+	@echo "  make check                     - 필수 도구 설치 확인"
+	@echo "  make install-deps              - 필수 도구 설치 (Ubuntu/Debian)"
 	@echo ""
 	@echo "예시:"
-	@echo "  make sample                              # 샘플 계약서 생성"
-	@echo "  make sample-resolution                   # 샘플 주주결의서 생성"
-	@echo "  ./scripts/generate.sh john-doe           # john-doe 계약서 생성"
-	@echo "  ./scripts/generate-resolution.sh john-doe # john-doe 주주결의서 생성"
+	@echo "  make plsa documents/OTG-PLSA-2026-001.yaml"
+	@echo "  make resolution documents/OTG-RES-2026-001.yaml"
+	@echo "  make resolution documents/OTG-RES-2026-002.yaml"
 	@echo ""
 
-# 샘플 계약서 생성
-sample:
-	@echo "샘플 PLSA 계약서 생성 중..."
-	@./scripts/generate.sh sample
+# PLSA 계약서 생성
+plsa:
+	@if [ -z "$(filter-out plsa,$(MAKECMDGOALS))" ]; then \
+		echo "YAML 파일 경로를 지정해주세요."; \
+		echo "예시: make plsa documents/OTG-PLSA-2026-001.yaml"; \
+		exit 1; \
+	fi
+	@./scripts/generate-plsa.sh $(filter-out plsa,$(MAKECMDGOALS))
 
-# 샘플 주주결의서 생성
-sample-resolution:
-	@echo "샘플 주주결의서 생성 중..."
-	@./scripts/generate-resolution.sh sample
+# 주주결의서 생성
+resolution:
+	@if [ -z "$(filter-out resolution,$(MAKECMDGOALS))" ]; then \
+		echo "YAML 파일 경로를 지정해주세요."; \
+		echo "예시: make resolution documents/OTG-RES-2026-001.yaml"; \
+		exit 1; \
+	fi
+	@./scripts/generate-resolution.sh $(filter-out resolution,$(MAKECMDGOALS))
+
+# YAML 경로를 make 타겟으로 인식시키되 아무것도 하지 않음
+%:
+	@:
 
 # 생성된 파일 정리
 clean:
 	@echo "생성된 파일 정리 중..."
-	@rm -rf contracts/*/generated/*
+	@rm -rf documents/generated/*
 	@echo "정리 완료!"
 
 # 필수 도구 확인

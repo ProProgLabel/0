@@ -1,10 +1,6 @@
 # ProProg 레이블 솔로프레너 계약서(ProProg Label Solopreneur Agreement, PLSA)
 
-Version: v1.1 (Final – Settlement & Recoupment Integrated)
-
-Effective Date: 2026.02.09
-
-Governing Law: 대한민국 법
+본 계약의 준거법은 대한민국 법으로 한다.
 
 ---
 

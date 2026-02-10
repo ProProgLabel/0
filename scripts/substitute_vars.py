@@ -61,7 +61,9 @@ def get_nested_value(data, path):
 PARTICLE_NAMES = '|'.join(PARTICLES.keys())
 
 def substitute_variables(markdown_content, yaml_data):
-    """Replace all $variable.path$ with values from YAML, including filters."""
+    """Replace all $variable.path$ with values from YAML, including filters.
+    Runs multiple passes to resolve nested variables (e.g. YAML values that
+    themselves contain $variable$ references)."""
     # Matches: $var.path$, $var.path | default: "val"$, $var.path | obj$
     pattern = (
         r'\$([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)'
@@ -85,19 +87,40 @@ def substitute_variables(markdown_content, yaml_data):
 
         return value
 
-    return re.sub(pattern, replacer, markdown_content)
+    # Multi-pass: keep substituting until no more changes (handles nested variables)
+    result = markdown_content
+    max_passes = 5
+    for _ in range(max_passes):
+        new_result = re.sub(pattern, replacer, result)
+        if new_result == result:
+            break
+        result = new_result
+    return result
 
 def main():
-    if len(sys.argv) != 3:
-        print("Usage: substitute_vars.py <yaml_file> <markdown_file>", file=sys.stderr)
+    if len(sys.argv) < 3:
+        print("Usage: substitute_vars.py <yaml_file> <markdown_file> [--document-id ID]", file=sys.stderr)
         sys.exit(1)
 
     yaml_file = sys.argv[1]
     markdown_file = sys.argv[2]
 
+    # Parse optional --document-id
+    document_id = None
+    for i, arg in enumerate(sys.argv[3:], 3):
+        if arg == '--document-id' and i + 1 < len(sys.argv):
+            document_id = sys.argv[i + 1]
+            break
+
     # Load YAML data
     with open(yaml_file, 'r', encoding='utf-8') as f:
         yaml_data = yaml.safe_load(f)
+
+    # Inject document.id from filename if provided
+    if document_id:
+        if 'document' not in yaml_data:
+            yaml_data['document'] = {}
+        yaml_data['document']['id'] = document_id
 
     # Load markdown content
     with open(markdown_file, 'r', encoding='utf-8') as f:

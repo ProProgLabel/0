@@ -56,7 +56,7 @@
   pdftitle={$title$},
   pdfauthor={$author$},
   pdfsubject={결의서},
-  pdfkeywords={주주결의서, 자기거래, 승인}
+  pdfkeywords={주주결의서, 서면결의}
 }
 
 % ============================================================
@@ -136,6 +136,9 @@ $endif$
 % ============================================================
 \usepackage{parskip}  % 문단 간격
 \usepackage{titling}  % 제목 커스터마이징
+% 취소선 지원 - Pandoc ~~strikethrough~~ 변환용
+\usepackage[normalem]{ulem}
+\let\st\sout
 
 % Pandoc tight list 지원
 \providecommand{\tightlist}{%
@@ -178,31 +181,19 @@ $endif$
 $body$
 
 % ============================================================
-% 서명란
+% 회사 서명란
 % ============================================================
-\vspace{3em}
-\noindent
-\textbf{본 결의서는 상기 자기거래에 대한 주주 전원의 승인을 증명하기 위하여 작성되었다.}
-
-\vspace{2em}
-\begin{minipage}[t]{0.45\textwidth}
-\textbf{회사}\\[1em]
-상호: $company.name$\\
-대표자: $company.representative$ \hspace{2em} (인)\\
-주소: $company.address$\\
-전화: $company.phone$\\
-사업자등록번호: $company.business_number$
-\end{minipage}
-\hfill
-\begin{minipage}[t]{0.45\textwidth}
-\textbf{거래 상대방}\\[1em]
-성명: $member.name$ \hspace{2em} (인)\\
-전화: $member.phone$\\
-\end{minipage}
-
 \vspace{3em}
 \begin{center}
 \textbf{\large $document.date$}
+\end{center}
+
+\vspace{2em}
+\begin{center}
+\begin{tabular}{ll}
+\textbf{회사명} & $company.name$ \\[0.8em]
+\textbf{대표이사} & $company.representative$ \hspace{3em} (인) \\
+\end{tabular}
 \end{center}
 
 \end{document}

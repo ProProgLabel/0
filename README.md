@@ -19,7 +19,7 @@
 - **Markdown 소스**: 읽기 쉽고 Git으로 변경 이력 추적 가능
 - **YAML 변수화**: 계약마다 달라지는 값을 YAML 파일로 관리
 - **한글 조사 자동 처리**: 종성에 따라 을/를, 이/가 등 조사 자동 선택
-- **PDF 자동 생성**: `make sample` 한 번으로 완성된 PDF 생성
+- **PDF 자동 생성**: `make plsa` 한 번으로 완성된 PDF 생성
 - **한글 지원**: XeLaTeX + Noto Sans CJK KR 폰트로 깔끔한 한글 렌더링
 - **문서 분리**: PLSA 계약서와 주주결의서를 독립적으로 생성
 
@@ -37,19 +37,18 @@
 │   ├── 05-operating-guide.md         # 운영 가이드
 │   └── 06-nda.md                     # 비밀유지계약서 (NDA)
 │
-├── contracts/                         # 실제 계약 인스턴스
-│   └── sample/
-│       ├── solopreneur-contract.yaml             # PLSA 계약 변수
-│       ├── resolution.yaml           # 주주결의서 변수
-│       └── generated/                # 생성된 PDF 파일
-│           ├── solopreneur-contract-full.pdf     # PLSA 통합본 (전문+본문+Annex+NDA)
-│           └── shareholder-resolution.pdf  # 주주결의서
+├── documents/                         # 실제 계약 인스턴스
+│   ├── solopreneur-contract.yaml             # PLSA 계약 변수
+│   ├── resolution.yaml           # 주주결의서 변수
+│   └── generated/                # 생성된 PDF 파일
+│       ├── solopreneur-contract-full.pdf     # PLSA 통합본 (전문+본문+Annex+NDA)
+│       └── shareholder-resolution.pdf  # 주주결의서
 │
 ├── pandoc/templates/
 │   └── korean-contract.latex         # 한글 지원 LaTeX 템플릿
 │
 ├── scripts/
-│   ├── generate.sh                   # PLSA 계약서 생성
+│   ├── generate-plsa.sh                   # PLSA 계약서 생성
 │   ├── generate-resolution.sh        # 주주결의서 생성
 │   └── substitute_vars.py           # YAML 변수 치환 + 조사 처리
 │
@@ -80,13 +79,13 @@ make check
 
 ### 3. 샘플 계약서 생성
 ```bash
-make sample              # PLSA 계약서 (전문+본문+Annex+NDA)
-make sample-resolution   # 주주결의서
+make plsa              # PLSA 계약서 (전문+본문+Annex+NDA)
+make resolution   # 주주결의서
 ```
 
 생성된 파일:
-- `contracts/sample/generated/solopreneur-contract-full.pdf`
-- `contracts/sample/generated/shareholder-resolution.pdf`
+- `documents/generated/solopreneur-contract-full.pdf`
+- `documents/generated/shareholder-resolution.pdf`
 
 ---
 
@@ -94,16 +93,16 @@ make sample-resolution   # 주주결의서
 
 ### 1단계: 계약 폴더 생성
 ```bash
-mkdir -p contracts/john-doe
+mkdir -p documents/john-doe
 ```
 
 ### 2단계: YAML 파일 작성
 ```bash
-cp contracts/sample/solopreneur-contract.yaml contracts/john-doe/solopreneur-contract.yaml
-cp contracts/sample/resolution.yaml contracts/john-doe/resolution.yaml
+cp documents/solopreneur-contract.yaml documents/john-doe/solopreneur-contract.yaml
+cp documents/resolution.yaml documents/john-doe/resolution.yaml
 ```
 
-`contracts/john-doe/solopreneur-contract.yaml`을 열어서 값 수정:
+`documents/john-doe/solopreneur-contract.yaml`을 열어서 값 수정:
 
 ```yaml
 contract:
@@ -144,7 +143,7 @@ finance:
 
 ### 3단계: PDF 생성
 ```bash
-./scripts/generate.sh john-doe             # PLSA 계약서
+./scripts/generate-plsa.sh john-doe             # PLSA 계약서
 ./scripts/generate-resolution.sh john-doe   # 주주결의서 (필요 시)
 ```
 
@@ -197,8 +196,8 @@ $builder.name | obj$ 대리인으로 선정          → "이솔로를 대리인
 | 명령어 | 설명 |
 |--------|------|
 | `make help` | 도움말 표시 |
-| `make sample` | 샘플 PLSA 계약서 생성 |
-| `make sample-resolution` | 샘플 주주결의서 생성 |
+| `make plsa` | 샘플 PLSA 계약서 생성 |
+| `make resolution` | 샘플 주주결의서 생성 |
 | `make clean` | 생성된 PDF 파일 삭제 |
 | `make check` | 필수 도구 설치 확인 |
 | `make install-deps` | 필수 도구 설치 (Ubuntu/Debian) |

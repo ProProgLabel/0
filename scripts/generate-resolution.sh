@@ -3,8 +3,9 @@
 # ============================================================
 # ProProg 주주결의서 생성 스크립트
 # ============================================================
-# 사용법: ./scripts/generate-resolution.sh [결의서명]
-# 예시: ./scripts/generate-resolution.sh sample
+# 사용법: ./scripts/generate-resolution.sh <yaml 파일 경로>
+# 예시: ./scripts/generate-resolution.sh documents/SelfTransaction.yaml
+#       ./scripts/generate-resolution.sh documents/ArticleAmendment.yaml
 # ============================================================
 
 set -e  # 에러 발생 시 즉시 종료
@@ -36,32 +37,47 @@ print_error() {
 # ============================================================
 # 설정
 # ============================================================
-RESOLUTION_NAME=${1:-sample}
+if [ -z "$1" ]; then
+    print_error "YAML 파일 경로를 지정해주세요."
+    echo ""
+    echo "사용법: ./scripts/generate-resolution.sh <yaml 파일 경로>"
+    echo "예시:   ./scripts/generate-resolution.sh documents/SelfTransaction.yaml"
+    exit 1
+fi
+
+YAML_FILE="$1"
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SCRIPTS_DIR="$PROJECT_ROOT/scripts"
-RESOLUTION_DIR="$PROJECT_ROOT/contracts/$RESOLUTION_NAME"
-OUTPUT_DIR="$RESOLUTION_DIR/generated"
 TEMPLATES_DIR="$PROJECT_ROOT/templates"
 PANDOC_TEMPLATES_DIR="$PROJECT_ROOT/pandoc/templates"
 
+# 절대 경로로 변환
+if [[ "$YAML_FILE" != /* ]]; then
+    YAML_FILE="$PROJECT_ROOT/$YAML_FILE"
+fi
+
+# 출력 디렉토리: YAML 파일이 위치한 디렉토리의 generated/
+OUTPUT_DIR="$(dirname "$YAML_FILE")/generated"
+
+# 출력 파일명: YAML 파일명에서 확장자를 제거하고 .pdf로
+YAML_BASENAME="$(basename "$YAML_FILE" .yaml)"
+OUTPUT_PDF="$OUTPUT_DIR/${YAML_BASENAME}.pdf"
+
+DOCUMENT_ID="$YAML_BASENAME"
+
 print_info "프로젝트 루트: $PROJECT_ROOT"
-print_info "결의서명: $RESOLUTION_NAME"
-print_info "결의서 디렉토리: $RESOLUTION_DIR"
+print_info "YAML 파일: $YAML_FILE"
+print_info "문서번호: $DOCUMENT_ID"
+print_info "출력 PDF: $OUTPUT_PDF"
 
 # ============================================================
 # 필수 체크
 # ============================================================
 print_info "필수 요소 확인 중..."
 
-# 결의서 디렉토리 존재 확인
-if [ ! -d "$RESOLUTION_DIR" ]; then
-    print_error "결의서 디렉토리가 존재하지 않습니다: $RESOLUTION_DIR"
-    exit 1
-fi
-
-# resolution.yaml 존재 확인
-if [ ! -f "$RESOLUTION_DIR/resolution.yaml" ]; then
-    print_error "resolution.yaml 파일이 존재하지 않습니다: $RESOLUTION_DIR/resolution.yaml"
+# YAML 파일 존재 확인
+if [ ! -f "$YAML_FILE" ]; then
+    print_error "YAML 파일이 존재하지 않습니다: $YAML_FILE"
     exit 1
 fi
 
@@ -78,7 +94,7 @@ print_success "모든 필수 요소가 준비되었습니다."
 # 출력 디렉토리 생성
 # ============================================================
 mkdir -p "$OUTPUT_DIR"
-print_info "출력 디렉토리 생성: $OUTPUT_DIR"
+print_info "출력 디렉토리: $OUTPUT_DIR"
 
 # ============================================================
 # 임시 파일 생성
@@ -99,7 +115,7 @@ trap cleanup EXIT
 print_info "YAML 변수 치환 중..."
 
 SUBSTITUTED_MD="$TEMP_DIR/resolution-substituted.md"
-python3 "$SCRIPTS_DIR/substitute_vars.py" "$RESOLUTION_DIR/resolution.yaml" "$TEMPLATES_DIR/04-shareholder-resolution.md" > "$SUBSTITUTED_MD"
+python3 "$SCRIPTS_DIR/substitute_vars.py" "$YAML_FILE" "$TEMPLATES_DIR/04-shareholder-resolution.md" --document-id "$DOCUMENT_ID" > "$SUBSTITUTED_MD"
 
 if [ $? -eq 0 ]; then
     print_success "변수 치환 완료"
@@ -113,14 +129,23 @@ fi
 # ============================================================
 print_info "주주결의서 PDF 생성 중..."
 
-OUTPUT_PDF="$OUTPUT_DIR/shareholder-resolution.pdf"
+# Pandoc 메타데이터: 원본 YAML에 document.id를 합친 임시 파일 생성
+MERGED_METADATA="$TEMP_DIR/merged-metadata.yaml"
+python3 -c "
+import yaml
+with open('$YAML_FILE') as f:
+    data = yaml.safe_load(f)
+data.setdefault('document', {})['id'] = '$DOCUMENT_ID'
+with open('$MERGED_METADATA', 'w') as f:
+    yaml.dump(data, f, allow_unicode=True, default_flow_style=False)
+"
 
 pandoc "$SUBSTITUTED_MD" \
     --from=markdown \
     --to=pdf \
     --pdf-engine=xelatex \
     --template="$PANDOC_TEMPLATES_DIR/korean-resolution.latex" \
-    --metadata-file="$RESOLUTION_DIR/resolution.yaml" \
+    --metadata-file="$MERGED_METADATA" \
     --output="$OUTPUT_PDF" \
     --verbose
 
@@ -137,5 +162,4 @@ fi
 print_success "=================================="
 print_success "주주결의서 생성 완료!"
 print_success "=================================="
-print_info "출력 위치: $OUTPUT_DIR"
-print_info "- shareholder-resolution.pdf"
+print_info "출력 파일: $OUTPUT_PDF"

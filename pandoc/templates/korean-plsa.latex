@@ -185,6 +185,11 @@ $body$
 \textbf{본 계약은 상기 부속 문서를 모두 포함한다.}
 \textbf{상기 계약을 증명하기 위하여 계약서 2부를 작성하고, 각각 서명(또는 기명날인)한 후 각자 1부씩 보관한다.}
 
+\vspace{3em}
+\begin{center}
+\textbf{\large $document.date$}
+\end{center}
+
 \vspace{2em}
 \begin{minipage}[t]{0.45\textwidth}
 \textbf{갑 (회사)}\\[1em]
@@ -201,10 +206,5 @@ $body$
 주소: $builder.address$\\
 전화: $builder.phone$\\
 \end{minipage}
-
-\vspace{3em}
-\begin{center}
-\textbf{\large $document.date$}
-\end{center}
 
 \end{document}
