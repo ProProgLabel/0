@@ -2,7 +2,7 @@
 
 온더그라운드는 외부인이 본 계약 시스템을 조사하고 도입하여 계약을 진행하기를 권장합니다.
 
-이 시스템이 솔로프레너를 위한 더 공정하고 진보된 표준을  만드는데 일조한다면 우리는 성공한 것입니다.
+이 시스템이 솔로프레너를 위한 더 공정하고 진보된 표준을 만드는데 일조한다면 우리는 성공한 것입니다.
 
 ---
 
@@ -12,16 +12,17 @@
 
 ## 개요
 
-이 프로젝트는 **ProProg 레이블 솔로프레너 계약서(PLSA)**와 관련 문서들을 **Git으로 버전 관리**하면서, **YAML 변수**로 쉽게 커스터마이징하여 **PDF 계약서**를 생성할 수 있는 시스템입니다.
+이 프로젝트는 **ProProg 레이블 솔로프레너 계약서(PLSA)** 및 관련 법률 문서들을 **Git으로 버전 관리**하면서, **YAML 변수**로 커스터마이징하여 **PDF 계약서**를 생성할 수 있는 시스템입니다.
 
 ### 특징
 
 - **Markdown 소스**: 읽기 쉽고 Git으로 변경 이력 추적 가능
 - **YAML 변수화**: 계약마다 달라지는 값을 YAML 파일로 관리
 - **한글 조사 자동 처리**: 종성에 따라 을/를, 이/가 등 조사 자동 선택
-- **PDF 자동 생성**: `make plsa` 한 번으로 완성된 PDF 생성
+- **PDF 자동 생성**: `make plsa <yaml>` 한 번으로 완성된 PDF 생성
 - **한글 지원**: XeLaTeX + Noto Sans CJK KR 폰트로 깔끔한 한글 렌더링
-- **문서 분리**: PLSA 계약서와 주주결의서를 독립적으로 생성
+- **문서 분리**: PLSA, 주주결의서, 공식 입장서를 독립적으로 생성
+- **민감 데이터 분리**: 실제 계약 데이터는 private submodule로 관리
 
 ---
 
@@ -29,37 +30,55 @@
 
 ```
 .
-├── templates/                         # 마크다운 템플릿 ($변수$ 사용)
-│   ├── 01-frontmatter.md             # 계약 전문 (Front Matter)
-│   ├── 02-plsa-body.md               # PLSA 본문
-│   ├── 03-project-annex.md           # 프로젝트 부속 합의서
-│   ├── 04-shareholder-resolution.md  # 주주결의서 (별도 생성)
-│   ├── 05-operating-guide.md         # 운영 가이드
-│   └── 06-nda.md                     # 비밀유지계약서 (NDA)
+├── templates/                          # 마크다운 템플릿 ($변수$ 사용)
+│   ├── 01-frontmatter.md              # 계약 전문 (Front Matter)
+│   ├── 02-plsa-body.md                # PLSA 본문
+│   ├── 03-project-annex.md            # 프로젝트 부속 합의서
+│   ├── 04-shareholder-resolution.md   # 주주결의서
+│   ├── 05-operating-guide.md          # 운영 가이드
+│   ├── 06-nda.md                      # 비밀유지계약서 (NDA)
+│   └── 07-position.md                 # 공식 입장서
 │
-├── documents/                         # 실제 계약 인스턴스
-│   ├── solopreneur-contract.yaml             # PLSA 계약 변수
-│   ├── resolution.yaml           # 주주결의서 변수
-│   └── generated/                # 생성된 PDF 파일
-│       ├── solopreneur-contract-full.pdf     # PLSA 통합본 (전문+본문+Annex+NDA)
-│       └── shareholder-resolution.pdf  # 주주결의서
+├── documents/                          # [private submodule] 실제 계약 데이터
+│   ├── PROPROG-PLSA-2026-001.yaml     # PLSA 계약 변수
+│   ├── PROPROG-RES-2026-001.yaml      # 주주결의서 변수
+│   ├── PROPROG-RES-2026-002.yaml      # 주주결의서 변수 (정관변경)
+│   ├── PROPROG-POSITION-2026-001.yaml # 공식 입장서 변수
+│   └── generated/                     # 생성된 PDF 파일
 │
 ├── pandoc/templates/
-│   └── korean-contract.latex         # 한글 지원 LaTeX 템플릿
+│   ├── korean-plsa.latex              # PLSA용 LaTeX 템플릿
+│   ├── korean-resolution.latex        # 주주결의서용 LaTeX 템플릿
+│   └── korean-position.latex          # 공식 입장서용 LaTeX 템플릿
 │
 ├── scripts/
-│   ├── generate-plsa.sh                   # PLSA 계약서 생성
-│   ├── generate-resolution.sh        # 주주결의서 생성
-│   └── substitute_vars.py           # YAML 변수 치환 + 조사 처리
+│   ├── generate-plsa.sh               # PLSA 계약서 생성
+│   ├── generate-resolution.sh         # 주주결의서 생성
+│   ├── generate-position.sh           # 공식 입장서 생성
+│   └── substitute_vars.py            # YAML 변수 치환 + 조사 처리
 │
-└── Makefile                           # 빌드 자동화
+├── .gitmodules                         # submodule 설정
+└── Makefile                            # 빌드 자동화
 ```
+
+> `documents/`는 [confidential-documents](https://github.com/on-the-ground/confidential-documents) private 저장소의 submodule입니다.
+> 실제 YAML 데이터와 생성된 PDF는 이 공개 저장소에 포함되지 않습니다.
 
 ---
 
 ## 빠른 시작
 
-### 1. 필수 도구 설치
+### 1. 저장소 클론
+
+```bash
+# submodule 포함 클론
+git clone --recurse-submodules git@github.com:on-the-ground/ProProgLabelOps.git
+
+# 이미 클론한 경우 submodule 초기화
+git submodule update --init
+```
+
+### 2. 필수 도구 설치
 
 #### Ubuntu/Debian
 ```bash
@@ -72,37 +91,34 @@ brew install pandoc
 brew install --cask mactex  # 또는 basictex
 ```
 
-### 2. 설치 확인
+### 3. 설치 확인
 ```bash
 make check
 ```
 
-### 3. 샘플 계약서 생성
+### 4. 계약서 생성
+
 ```bash
-make plsa              # PLSA 계약서 (전문+본문+Annex+NDA)
-make resolution   # 주주결의서
+make plsa documents/PROPROG-PLSA-2026-001.yaml            # PLSA 계약서
+make resolution documents/PROPROG-RES-2026-001.yaml        # 주주결의서
+make position documents/PROPROG-POSITION-2026-001.yaml     # 공식 입장서
 ```
 
-생성된 파일:
-- `documents/generated/solopreneur-contract-full.pdf`
-- `documents/generated/shareholder-resolution.pdf`
+생성된 PDF는 `documents/generated/`에 저장됩니다.
 
 ---
 
 ## 새 계약서 만들기
 
-### 1단계: 계약 폴더 생성
+### 1단계: YAML 파일 작성
+
+기존 YAML을 복사하여 새 계약용 파일을 만듭니다:
+
 ```bash
-mkdir -p documents/john-doe
+cp documents/PROPROG-PLSA-2026-001.yaml documents/PROPROG-PLSA-2026-002.yaml
 ```
 
-### 2단계: YAML 파일 작성
-```bash
-cp documents/solopreneur-contract.yaml documents/john-doe/solopreneur-contract.yaml
-cp documents/resolution.yaml documents/john-doe/resolution.yaml
-```
-
-`documents/john-doe/solopreneur-contract.yaml`을 열어서 값 수정:
+YAML 파일을 열어서 값을 수정합니다:
 
 ```yaml
 contract:
@@ -114,13 +130,11 @@ company:
   representative: "박주형"
   business_number: "123-45-67890"
   address: "경기 하남시 ..."
-  phone: "02-1234-5678"
 
 builder:
   name: "이솔로"
   business_number: "000-00-00000"
   address: "서울특별시 마포구..."
-  phone: "010-9876-5432"
   email: "solopreneur@example.com"
 
 project:
@@ -141,10 +155,10 @@ finance:
     company: 20
 ```
 
-### 3단계: PDF 생성
+### 2단계: PDF 생성
+
 ```bash
-./scripts/generate-plsa.sh john-doe             # PLSA 계약서
-./scripts/generate-resolution.sh john-doe   # 주주결의서 (필요 시)
+make plsa documents/PROPROG-PLSA-2026-002.yaml
 ```
 
 ---
@@ -196,8 +210,9 @@ $builder.name | obj$ 대리인으로 선정          → "이솔로를 대리인
 | 명령어 | 설명 |
 |--------|------|
 | `make help` | 도움말 표시 |
-| `make plsa` | 샘플 PLSA 계약서 생성 |
-| `make resolution` | 샘플 주주결의서 생성 |
+| `make plsa <yaml>` | PLSA 계약서 생성 |
+| `make resolution <yaml>` | 주주결의서 생성 |
+| `make position <yaml>` | 공식 입장서 생성 |
 | `make clean` | 생성된 PDF 파일 삭제 |
 | `make check` | 필수 도구 설치 확인 |
 | `make install-deps` | 필수 도구 설치 (Ubuntu/Debian) |
@@ -206,7 +221,7 @@ $builder.name | obj$ 대리인으로 선정          → "이솔로를 대리인
 
 ## 문서 구성
 
-### solopreneur-contract-full.pdf (PLSA 통합본)
+### PLSA 계약서
 
 다음 템플릿을 순서대로 결합하여 하나의 PDF로 생성합니다:
 
@@ -215,10 +230,13 @@ $builder.name | obj$ 대리인으로 선정          → "이솔로를 대리인
 3. **Project Annex (03-project-annex.md)**: 프로젝트별 합의서, 예산, 수익 배분, 서명란
 4. **NDA (06-nda.md)**: 비밀유지계약서 (별첨)
 
-### shareholder-resolution.pdf (주주결의서)
+### 주주결의서
 
 - **04-shareholder-resolution.md**: 자기거래 승인 결의서 (사내이사가 솔로프레너로 참여 시 필요)
-- `resolution.yaml`을 별도로 사용하여 독립 생성
+
+### 공식 입장서
+
+- **07-position.md**: 법적·사업적 쟁점에 대한 회사의 공식 입장 표명
 
 ---
 
@@ -226,7 +244,6 @@ $builder.name | obj$ 대리인으로 선정          → "이솔로를 대리인
 
 ### 한글이 깨져서 나옵니다
 ```bash
-# Noto Sans CJK KR 폰트 설치 (Ubuntu/Debian)
 sudo apt-get install fonts-noto-cjk fonts-noto-cjk-extra
 ```
 
@@ -239,6 +256,11 @@ sudo apt-get install --reinstall texlive-xetex texlive-lang-korean
 ```bash
 pandoc --version
 # 권장: 2.14 이상
+```
+
+### submodule이 비어있습니다
+```bash
+git submodule update --init
 ```
 
 ---
