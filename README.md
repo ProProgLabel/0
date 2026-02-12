@@ -1,6 +1,6 @@
 **이 저장소는 계약 생성을 위한 표준 템플릿과 자동화 구조를 공개하는 것이며, 개별 계약의 성립 및 효력은 당사자 쌍방의 서명·날인에 의해서만 발생한다.**
 
-온더그라운드는 외부인이 본 계약 시스템을 조사하고 도입하여 계약을 진행하기를 권장합니다.
+ProProgLabel은 외부인이 본 계약 시스템을 분석하고 도입하여 계약을 진행하기를 기대합니다.
 
 이 시스템이 솔로프레너를 위한 더 공정하고 진보된 표준을 만드는데 일조한다면 우리는 성공한 것입니다.
 
@@ -58,7 +58,7 @@
 ```
 
 > `documents/`는 `.gitignore`로 제외되어 이 공개 저장소에 포함되지 않습니다.
-> 실제 계약 데이터는 별도 private 저장소([confidential-documents](https://github.com/on-the-ground/confidential-documents))에서 관리합니다.
+> 실제 계약 데이터는 별도 private 저장소에서 관리합니다.
 
 ---
 
@@ -67,11 +67,9 @@
 ### 1. 저장소 클론
 
 ```bash
-git clone git@github.com:on-the-ground/ProProgLabelOps.git
-cd ProProgLabelOps
+git clone git@github.com:ProProgLabel/0.git
+cd 0
 
-# 계약 데이터 저장소를 documents/에 클론 (private 접근 권한 필요)
-git clone git@github.com:on-the-ground/confidential-documents.git documents
 ```
 
 ### 2. 필수 도구 설치
@@ -254,12 +252,6 @@ pandoc --version
 # 권장: 2.14 이상
 ```
 
-### documents/ 디렉토리가 없습니다
-```bash
-# private 저장소 접근 권한이 필요합니다
-git clone git@github.com:on-the-ground/confidential-documents.git documents
-```
-
 ---
 
-**Made with by On The Ground**
+**Made with by ProProgLabel**
