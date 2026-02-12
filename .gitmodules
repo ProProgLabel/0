@@ -1,3 +1,0 @@
-[submodule "documents"]
-	path = documents
-	url = git@github.com:on-the-ground/confidential-documents.git

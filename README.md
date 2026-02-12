@@ -22,7 +22,7 @@
 - **PDF 자동 생성**: `make plsa <yaml>` 한 번으로 완성된 PDF 생성
 - **한글 지원**: XeLaTeX + Noto Sans CJK KR 폰트로 깔끔한 한글 렌더링
 - **문서 분리**: PLSA, 주주결의서, 공식 입장서를 독립적으로 생성
-- **민감 데이터 분리**: 실제 계약 데이터는 private submodule로 관리
+- **민감 데이터 분리**: 실제 계약 데이터는 별도 private 저장소로 관리
 
 ---
 
@@ -39,11 +39,8 @@
 │   ├── 06-nda.md                      # 비밀유지계약서 (NDA)
 │   └── 07-position.md                 # 공식 입장서
 │
-├── documents/                          # [private submodule] 실제 계약 데이터
-│   ├── PROPROG-PLSA-2026-001.yaml     # PLSA 계약 변수
-│   ├── PROPROG-RES-2026-001.yaml      # 주주결의서 변수
-│   ├── PROPROG-RES-2026-002.yaml      # 주주결의서 변수 (정관변경)
-│   ├── PROPROG-POSITION-2026-001.yaml # 공식 입장서 변수
+├── documents/                          # [.gitignore] 별도 private 저장소로 관리
+│   ├── *.yaml                         # 계약 변수 데이터
 │   └── generated/                     # 생성된 PDF 파일
 │
 ├── pandoc/templates/
@@ -57,12 +54,11 @@
 │   ├── generate-position.sh           # 공식 입장서 생성
 │   └── substitute_vars.py            # YAML 변수 치환 + 조사 처리
 │
-├── .gitmodules                         # submodule 설정
 └── Makefile                            # 빌드 자동화
 ```
 
-> `documents/`는 [confidential-documents](https://github.com/on-the-ground/confidential-documents) private 저장소의 submodule입니다.
-> 실제 YAML 데이터와 생성된 PDF는 이 공개 저장소에 포함되지 않습니다.
+> `documents/`는 `.gitignore`로 제외되어 이 공개 저장소에 포함되지 않습니다.
+> 실제 계약 데이터는 별도 private 저장소([confidential-documents](https://github.com/on-the-ground/confidential-documents))에서 관리합니다.
 
 ---
 
@@ -71,11 +67,11 @@
 ### 1. 저장소 클론
 
 ```bash
-# submodule 포함 클론
-git clone --recurse-submodules git@github.com:on-the-ground/ProProgLabelOps.git
+git clone git@github.com:on-the-ground/ProProgLabelOps.git
+cd ProProgLabelOps
 
-# 이미 클론한 경우 submodule 초기화
-git submodule update --init
+# 계약 데이터 저장소를 documents/에 클론 (private 접근 권한 필요)
+git clone git@github.com:on-the-ground/confidential-documents.git documents
 ```
 
 ### 2. 필수 도구 설치
@@ -258,9 +254,10 @@ pandoc --version
 # 권장: 2.14 이상
 ```
 
-### submodule이 비어있습니다
+### documents/ 디렉토리가 없습니다
 ```bash
-git submodule update --init
+# private 저장소 접근 권한이 필요합니다
+git clone git@github.com:on-the-ground/confidential-documents.git documents
 ```
 
 ---
