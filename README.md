@@ -106,7 +106,7 @@ cp documents/resolution.yaml documents/john-doe/resolution.yaml
 
 ```yaml
 contract:
-  number: "OTG-PLSA-2026-002"
+  number: "PROPROG-PLSA-2026-002"
   date: "2026년 3월 1일"
 
 company:

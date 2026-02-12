@@ -2,7 +2,7 @@
 # ProProg 계약서 생성 Makefile
 # ============================================================
 
-.PHONY: help plsa resolution clean install-deps check
+.PHONY: help plsa resolution position clean install-deps check
 
 # 기본 타겟: help 메시지 표시
 help:
@@ -13,21 +13,23 @@ help:
 	@echo "사용법:"
 	@echo "  make plsa <yaml 경로>          - PLSA 계약서 생성"
 	@echo "  make resolution <yaml 경로>    - 주주결의서 생성"
+	@echo "  make position <yaml 경로>      - 공식 입장서 생성"
 	@echo "  make clean                     - 생성된 파일 정리"
 	@echo "  make check                     - 필수 도구 설치 확인"
 	@echo "  make install-deps              - 필수 도구 설치 (Ubuntu/Debian)"
 	@echo ""
 	@echo "예시:"
-	@echo "  make plsa documents/OTG-PLSA-2026-001.yaml"
-	@echo "  make resolution documents/OTG-RES-2026-001.yaml"
-	@echo "  make resolution documents/OTG-RES-2026-002.yaml"
+	@echo "  make plsa documents/PROPROG-PLSA-2026-001.yaml"
+	@echo "  make resolution documents/PROPROG-RES-2026-001.yaml"
+	@echo "  make resolution documents/PROPROG-RES-2026-002.yaml"
+	@echo "  make position documents/PROPROG-POSITION-2026-001.yaml"
 	@echo ""
 
 # PLSA 계약서 생성
 plsa:
 	@if [ -z "$(filter-out plsa,$(MAKECMDGOALS))" ]; then \
 		echo "YAML 파일 경로를 지정해주세요."; \
-		echo "예시: make plsa documents/OTG-PLSA-2026-001.yaml"; \
+		echo "예시: make plsa documents/PROPROG-PLSA-2026-001.yaml"; \
 		exit 1; \
 	fi
 	@./scripts/generate-plsa.sh $(filter-out plsa,$(MAKECMDGOALS))
@@ -36,10 +38,19 @@ plsa:
 resolution:
 	@if [ -z "$(filter-out resolution,$(MAKECMDGOALS))" ]; then \
 		echo "YAML 파일 경로를 지정해주세요."; \
-		echo "예시: make resolution documents/OTG-RES-2026-001.yaml"; \
+		echo "예시: make resolution documents/PROPROG-RES-2026-001.yaml"; \
 		exit 1; \
 	fi
 	@./scripts/generate-resolution.sh $(filter-out resolution,$(MAKECMDGOALS))
+
+# 공식 입장서 생성
+position:
+	@if [ -z "$(filter-out position,$(MAKECMDGOALS))" ]; then \
+		echo "YAML 파일 경로를 지정해주세요."; \
+		echo "예시: make position documents/PROPROG-POSITION-2026-001.yaml"; \
+		exit 1; \
+	fi
+	@./scripts/generate-position.sh $(filter-out position,$(MAKECMDGOALS))
 
 # YAML 경로를 make 타겟으로 인식시키되 아무것도 하지 않음
 %:
