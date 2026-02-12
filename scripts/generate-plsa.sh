@@ -60,7 +60,8 @@ OUTPUT_DIR="$(dirname "$YAML_FILE")/generated"
 
 # 출력 파일명: YAML 파일명에서 확장자를 제거하고 .pdf로
 YAML_BASENAME="$(basename "$YAML_FILE" .yaml)"
-OUTPUT_PDF="$OUTPUT_DIR/${YAML_BASENAME}.pdf"
+GIT_HASH=$(git -C "$PROJECT_ROOT" rev-parse --short HEAD 2>/dev/null || echo "unknown")
+OUTPUT_PDF="$OUTPUT_DIR/${YAML_BASENAME}_${GIT_HASH}.pdf"
 
 DOCUMENT_ID="$YAML_BASENAME"
 
