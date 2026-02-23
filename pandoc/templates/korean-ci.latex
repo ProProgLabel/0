@@ -1,0 +1,183 @@
+\documentclass[$if(fontsize)$$fontsize$,$endif$$if(papersize)$$papersize$paper,$endif$]{article}
+
+% ============================================================
+% 한글 지원 (XeLaTeX 사용)
+% ============================================================
+\usepackage{fontspec}
+\usepackage{xeCJK}
+
+\setCJKmainfont{Noto Sans CJK KR}[
+  BoldFont = Noto Sans CJK KR Bold
+]
+
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\xeCJKsetup{CJKspace = true}
+
+\setmainfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.9]
+
+% ============================================================
+% 페이지 레이아웃
+% ============================================================
+\usepackage[$for(geometry)$$geometry$$sep$,$endfor$]{geometry}
+
+\usepackage{setspace}
+\setstretch{1.4}
+
+% ============================================================
+% 표 및 목록
+% ============================================================
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{enumitem}
+
+\renewcommand{\arraystretch}{1.5}
+
+% 목록 들여쓰기 조정 (Word 문서 스타일에 맞춤)
+\setlist[enumerate,1]{leftmargin=2em, label=\arabic*.}
+\setlist[enumerate,2]{leftmargin=2em, label=\alph*)}
+\setlist[itemize,1]{leftmargin=2em}
+
+% ============================================================
+% 색상 및 하이퍼링크
+% ============================================================
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=false,
+  pdfborder={0 0 0},
+  pdftitle={$title$},
+  pdfauthor={$author$},
+  pdfsubject={정관},
+  pdfkeywords={정관, 법인, 온더그라운드}
+}
+
+% ============================================================
+% 그래픽
+% ============================================================
+\usepackage{graphicx}
+\usepackage{grffile}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+
+% ============================================================
+% 섹션 스타일
+% ============================================================
+\usepackage{titlesec}
+
+% 장(章) 헤더: 전폭 bordered box, 중앙정렬, 굵게
+% Word 문서의 "제 1 장 총칙" 행 스타일
+\titleformat{\section}[block] % [frame]을 [block]으로 변경하여 테두리 제거
+  {\normalfont\large\bfseries\filcenter} % \filcenter로 깔끔한 가운데 정렬
+  {} % 섹션 번호를 표시하려면 여기에 추가 (원치 않으면 비워둠)
+  {0.6em}
+  {}
+\titlespacing{\section}{0pt}{1.5em}{0.8em}
+
+% 조(條) 헤더는 \subsection을 직접 사용하지 않음.
+% Lua 필터(ci-article-filter.lua)가 ## 헤더를 \begin{articlerow}로 변환.
+% → 조번호(좌, 2cm) + 내용(우, 나머지) 나란히, 테두리 없음
+
+% ============================================================
+% articlerow 환경 - 조번호(좌) | 내용(우), 테두리 없음
+% ============================================================
+\newenvironment{articlerow}[1]{%
+  \vspace{0.6em}%
+  \noindent
+  \begin{minipage}[t]{2.2cm}%
+    \textbf{#1}%
+  \end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-2.2cm\relax}%
+    \setlength{\parskip}{0.5em}%
+}{%
+  \end{minipage}%
+  \vspace{0.3em}%
+  \par%
+}
+
+% ============================================================
+% 헤더 및 푸터
+% ============================================================
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small $title$}
+\fancyhead[R]{\small 문서번호: $document.id$}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+% ============================================================
+% 코드 하이라이팅
+% ============================================================
+$if(highlighting-macros)$
+$highlighting-macros$
+$endif$
+
+% ============================================================
+% 기타 패키지
+% ============================================================
+\usepackage{parskip}
+\usepackage{titling}
+\usepackage[normalem]{ulem}
+\let\st\sout
+
+% Pandoc tight list 지원
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% ============================================================
+% 문서 시작
+% ============================================================
+\begin{document}
+\thispagestyle{fancy}
+
+% 목차
+$if(toc)$
+\tableofcontents
+\newpage
+$endif$
+
+% 정관 제목 (하드코딩 - yaml body에서 분리)
+\begin{center}
+  {\LARGE\bfseries 정\quad\quad 관}
+\end{center}
+\vspace{1.5em}
+
+% 본문
+$body$
+
+% ============================================================
+% 말미 (서명 블록) - 전체 중앙정렬
+% ============================================================
+\newpage
+$ci.footer.intro$
+
+\begin{center}
+\vspace{1.5em}
+\textbf{$ci.footer.date$}
+
+\vspace{1em}
+\textbf{$ci.footer.company$}\\
+(주소) $ci.footer.company_address$
+
+\vspace{0.5em}
+발기인: $ci.footer.founder$\\
+(주소) $ci.footer.founder_address$
+\end{center}
+
+\end{document}

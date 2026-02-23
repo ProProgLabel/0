@@ -1,0 +1,125 @@
+#!/bin/bash
+
+# ============================================================
+# ProProg 정관(CI) 생성 스크립트
+# ============================================================
+# 사용법: ./scripts/generate-ci.sh <yaml 파일 경로>
+# 예시: ./scripts/generate-ci.sh documents/OTG-CI-2026-001.yaml
+# ============================================================
+
+set -e
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m'
+
+print_info()    { echo -e "${BLUE}[INFO]${NC} $1"; }
+print_success() { echo -e "${GREEN}[SUCCESS]${NC} $1"; }
+print_error()   { echo -e "${RED}[ERROR]${NC} $1"; }
+
+# ============================================================
+# 설정
+# ============================================================
+if [ -z "$1" ]; then
+    print_error "YAML 파일 경로를 지정해주세요."
+    echo ""
+    echo "사용법: ./scripts/generate-ci.sh <yaml 파일 경로>"
+    echo "예시:   ./scripts/generate-ci.sh documents/OTG-CI-2026-001.yaml"
+    exit 1
+fi
+
+YAML_FILE="$1"
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SCRIPTS_DIR="$PROJECT_ROOT/scripts"
+TEMPLATES_DIR="$PROJECT_ROOT/templates"
+PANDOC_TEMPLATES_DIR="$PROJECT_ROOT/pandoc/templates"
+
+if [[ "$YAML_FILE" != /* ]]; then
+    YAML_FILE="$PROJECT_ROOT/$YAML_FILE"
+fi
+
+OUTPUT_DIR="$(dirname "$YAML_FILE")/generated"
+YAML_BASENAME="$(basename "$YAML_FILE" .yaml)"
+GIT_HASH=$(git -C "$PROJECT_ROOT" rev-parse --short HEAD 2>/dev/null || echo "unknown")
+OUTPUT_PDF="$OUTPUT_DIR/${YAML_BASENAME}_${GIT_HASH}.pdf"
+
+DOCUMENT_ID="$YAML_BASENAME"
+
+print_info "프로젝트 루트: $PROJECT_ROOT"
+print_info "YAML 파일: $YAML_FILE"
+print_info "문서번호: $DOCUMENT_ID"
+print_info "출력 PDF: $OUTPUT_PDF"
+
+# ============================================================
+# 필수 체크
+# ============================================================
+if [ ! -f "$YAML_FILE" ]; then
+    print_error "YAML 파일이 존재하지 않습니다: $YAML_FILE"
+    exit 1
+fi
+
+if ! command -v pandoc &> /dev/null; then
+    print_error "Pandoc이 설치되어 있지 않습니다."
+    exit 1
+fi
+
+print_success "모든 필수 요소가 준비되었습니다."
+
+# ============================================================
+# 출력 디렉토리 생성
+# ============================================================
+mkdir -p "$OUTPUT_DIR"
+
+# ============================================================
+# 임시 파일 생성
+# ============================================================
+TEMP_DIR=$(mktemp -d)
+print_info "임시 디렉토리 생성: $TEMP_DIR"
+
+cleanup() {
+    print_info "임시 파일 정리 중..."
+    rm -rf "$TEMP_DIR"
+}
+trap cleanup EXIT
+
+# ============================================================
+# 변수 치환
+# ============================================================
+print_info "YAML 변수 치환 중..."
+
+SUBSTITUTED_MD="$TEMP_DIR/ci-substituted.md"
+python3 "$SCRIPTS_DIR/substitute_vars.py" "$YAML_FILE" "$TEMPLATES_DIR/08-ci.md" --document-id "$DOCUMENT_ID" > "$SUBSTITUTED_MD"
+
+print_success "변수 치환 완료"
+
+# ============================================================
+# PDF 생성
+# ============================================================
+print_info "정관 PDF 생성 중..."
+
+MERGED_METADATA="$TEMP_DIR/merged-metadata.yaml"
+python3 -c "
+import yaml
+with open('$YAML_FILE') as f:
+    data = yaml.safe_load(f)
+data.setdefault('document', {})['id'] = '$DOCUMENT_ID'
+with open('$MERGED_METADATA', 'w') as f:
+    yaml.dump(data, f, allow_unicode=True, default_flow_style=False)
+"
+
+pandoc "$SUBSTITUTED_MD" \
+    --from=markdown \
+    --to=pdf \
+    --pdf-engine=xelatex \
+    --template="$PANDOC_TEMPLATES_DIR/korean-ci.latex" \
+    --lua-filter="$SCRIPTS_DIR/ci-article-filter.lua" \
+    --metadata-file="$MERGED_METADATA" \
+    --output="$OUTPUT_PDF" \
+    --verbose
+
+print_success "=================================="
+print_success "정관 PDF 생성 완료!"
+print_success "=================================="
+print_info "출력 파일: $OUTPUT_PDF"
