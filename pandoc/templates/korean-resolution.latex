@@ -83,24 +83,40 @@ $endif$
 % ============================================================
 \usepackage{titlesec}
 
-% 장(Chapter) 스타일 - 한글 번호 형식
+% H1: 번호 없는 제목 스타일
 \titleformat{\section}
   {\normalfont\Large\bfseries\color{black}}
-  {\thesection.}
-  {0.5em}
+  {}
+  {0em}
   {}
 
-% 절(Section) 스타일 - 한글 번호 형식
+% H2 카운터: section prefix 없이 독립 번호 (1. 2. 3.)
+\renewcommand{\thesubsection}{\arabic{subsection}}
+
+% H2 스타일
 \titleformat{\subsection}
   {\normalfont\large\bfseries}
   {\thesubsection.}
   {0.5em}
   {}
 
-% 항(Paragraph) 스타일
+% H3 카운터: H2.H3 형식 (1.1 1.2 ...)
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+
+% H3 스타일
 \titleformat{\subsubsection}
   {\normalfont\normalsize\bfseries}
   {\thesubsubsection.}
+  {0.5em}
+  {}
+
+% H4 카운터: H2.H3.H4 형식 (1.1.1 1.1.2 ...)
+\renewcommand{\theparagraph}{\thesubsubsection.\arabic{paragraph}}
+
+% H4 스타일
+\titleformat{\paragraph}[hang]
+  {\normalfont\normalsize\bfseries}
+  {\theparagraph.}
   {0.5em}
   {}
 
@@ -183,6 +199,8 @@ $body$
 % ============================================================
 % 회사 서명란
 % ============================================================
+\newpage
+
 \vspace{3em}
 \begin{center}
 \textbf{\large $document.date$}
