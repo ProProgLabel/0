@@ -116,13 +116,11 @@ print_info "마크다운 템플릿 결합 중..."
 
 COMBINED_MD="$TEMP_DIR/combined.md"
 
-# 전문 + PLSA 본문 + Project Annex + NDA 순서로 결합
+# 전문 + PLSA 본문 + NDA 순서로 결합 (Project Annex는 별도 문서로 독립 빌드)
 cat "$TEMPLATES_DIR/01-frontmatter.md" > "$COMBINED_MD"
 printf "\n\\clearpage\n\n" >> "$COMBINED_MD"
 cat "$TEMPLATES_DIR/02-plsa-body.md" >> "$COMBINED_MD"
 printf "\n\\clearpage\n\n" >> "$COMBINED_MD"
-cat "$TEMPLATES_DIR/03-project-annex.md" >> "$COMBINED_MD"
-printf "\n\\\\clearpage\n\n" >> "$COMBINED_MD"
 cat "$TEMPLATES_DIR/06-nda.md" >> "$COMBINED_MD"
 
 print_success "마크다운 결합 완료: $COMBINED_MD"

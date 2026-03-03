@@ -166,7 +166,7 @@ make plsa documents/PROPROG-PLSA-2026-002.yaml
 ```markdown
 **회사명**: $company.name$
 **프로젝트명**: $project.name$
-**선지출 금액**: $finance.advance.total$원
+**선지출 금액**: $project.finance.advance.total$원
 ```
 
 ### 기본값 (default)

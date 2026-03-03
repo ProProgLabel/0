@@ -2,7 +2,7 @@
 # ProProg 계약서 생성 Makefile
 # ============================================================
 
-.PHONY: help plsa resolution position ci clean install-deps check
+.PHONY: help plsa annex resolution position ci clean install-deps check
 
 # 기본 타겟: help 메시지 표시
 help:
@@ -12,6 +12,7 @@ help:
 	@echo ""
 	@echo "사용법:"
 	@echo "  make plsa <yaml 경로>          - PLSA 계약서 생성"
+	@echo "  make annex <yaml 경로>         - 프로젝트 부속 합의서(Annex) 생성"
 	@echo "  make resolution <yaml 경로>    - 주주결의서 생성"
 	@echo "  make position <yaml 경로>      - 공식 입장서 생성"
 	@echo "  make ci <yaml 경로>            - 정관 생성"
@@ -21,6 +22,7 @@ help:
 	@echo ""
 	@echo "예시:"
 	@echo "  make plsa documents/PROPROG-PLSA-2026-001.yaml"
+	@echo "  make annex documents/PROPROG-ANNEX-2026-001.yaml"
 	@echo "  make resolution documents/PROPROG-RES-2026-001.yaml"
 	@echo "  make resolution documents/PROPROG-RES-2026-002.yaml"
 	@echo "  make position documents/PROPROG-POSITION-2026-001.yaml"
@@ -35,6 +37,15 @@ plsa:
 		exit 1; \
 	fi
 	@./scripts/generate-plsa.sh $(filter-out plsa,$(MAKECMDGOALS))
+
+# 프로젝트 부속 합의서(Annex) 생성
+annex:
+	@if [ -z "$(filter-out annex,$(MAKECMDGOALS))" ]; then \
+		echo "YAML 파일 경로를 지정해주세요."; \
+		echo "예시: make annex documents/PROPROG-ANNEX-2026-001.yaml"; \
+		exit 1; \
+	fi
+	@./scripts/generate-annex.sh $(filter-out annex,$(MAKECMDGOALS))
 
 # 주주결의서 생성
 resolution:

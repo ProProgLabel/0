@@ -1,7 +1,8 @@
 # ProProg 프로젝트 부속 합의서 (Project Annex)
 
-**문서 번호**: $document.id$-A$document.annex_version$
-**관련 본 계약**: $document.id$
+**문서 번호**: $document.id$
+
+**관련 본 계약**: $document.parent_plsa_id$
 
 ---
 
@@ -27,9 +28,9 @@ PLSA가 Major 개정되는 경우, 기존 Annex는 해당 종료일까지 유효
 
 회사는 PLSA 제6조에 따라 본 프로젝트의 수행을 위해 아래와 같이 비용을 선지출(Advance)하며, 이는 회수 조건부 사업비로서 매출 발생 시 우선 회수되는 비용 성격의 선지출이다.
 
-- **총 선지출 한도:** $finance.advance.total$원 (VAT 별도)
-- **리스크 프리미엄:** $finance.advance.risk_premium$%
-- **주요 사용처:** $finance.advance.description$
+- **총 선지출 한도:** $project.finance.advance.total$원 (VAT 별도)
+- **리스크 프리미엄:** $project.finance.advance.risk_premium$%
+- **주요 사용처:** $project.finance.advance.description$
 
 리스크 프리미엄은 선지출 자금의 사용 기간 및 사업 리스크를 반영한 사전 합의된 가산 회수율로서, 이자 또는 지연배상금이 아니다 (PLSA 제7조).
 
@@ -37,20 +38,17 @@ PLSA가 Major 개정되는 경우, 기존 Annex는 해당 종료일까지 유효
 
 ## 수익 배분
 
-PLSA 제9조에 따름
-
 ### 정산 수식
 
-```
-분배가능이익 = 총매출 - 직접비 - (실제선지출액 × (1 + 리스크프리미엄))
-```
+PLSA 제9조에 따름
 
 ### 배분 비율
 
-- **빌더 (을):** $finance.revenue_share.builder$% (과반수 이상 필수, PLSA 제11조)
-- **회사 (갑):** $finance.revenue_share.company$% (인프라 및 운영 기여분)
+| 구분 | 배분 비율 | 비고 |
+|------|----------|------|
+| 빌더 (을) | $project.finance.revenue_share.builder$% | 과반수 이상 (PLSA 제11조) |
+| 회사 (갑) | $project.finance.revenue_share.company$% | 레이블 운영 및 인프라 |
 
-정산은 매월 말일 기준으로 집계하여 익월 말일까지 서면 정산표로 확정한다.
 
 ---
 
@@ -70,8 +68,3 @@ PLSA 제9조에 따름
 
 제출 방식: GitHub Issue, Notion, 이메일 등 당사자 합의 채널 
 
-
-
----
-
-\newpage
