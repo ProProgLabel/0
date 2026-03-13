@@ -1,0 +1,24 @@
+Ownership:
+  description: |
+    프로젝트와 관련된 지적 재산권(IP) 및
+    수익 권리 구조를 기록하기 위한 모델입니다.
+
+    ProProg 철학에서는
+    가능한 한 빌더가 소유권을 유지하는 구조를 기본으로 합니다.
+
+  properties:
+
+    ip_owner:
+      type: string
+      description: |
+        프로젝트 결과물의 지적 재산권을 소유하는 주체입니다.
+        일반적으로 빌더가 됩니다.
+
+    revenue_share:
+      type: string
+      description: |
+        수익 분배 구조를 설명하는 필드입니다.
+
+        예:
+        - builder majority
+        - transparent settlement

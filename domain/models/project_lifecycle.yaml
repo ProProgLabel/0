@@ -1,0 +1,18 @@
+ProjectLifecycle:
+  description: |
+    프로젝트가 어떤 단계들을 거쳐 진행되는지를 정의하는 모델입니다.
+
+    ProProg에서는 일반적으로 다음과 같은 흐름을 가집니다.
+
+    1. proposal (제안 단계)
+    2. evaluation (내부 평가)
+    3. agreement (지원 합의)
+    4. active (실행 단계)
+    5. completed (종료)
+
+  properties:
+
+    stage:
+      type: string
+      description: |
+        프로젝트가 현재 어떤 단계에 있는지를 나타냅니다.

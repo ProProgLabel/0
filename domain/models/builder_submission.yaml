@@ -1,0 +1,241 @@
+BuilderSubmission:
+  description: |
+    빌더(Builder)가 ProProg에 프로젝트를 제안할 때 제출하는
+    원본 입력 정보입니다.
+
+    이 정보는 외부인이 작성하는 데이터이며,
+    운영진의 판단이나 평가가 아직 포함되지 않은 상태입니다.
+
+    즉, 이 모델은 "빌더가 어떤 프로젝트를 하고 싶은지"
+    그리고 "왜 ProProg과 함께 하고 싶은지"를 이해하기 위한
+    1차 자료 역할을 합니다.
+
+  properties:
+
+    builder_name:
+      type: string
+      description: |
+        프로젝트를 제안하는 빌더의 이름 또는 활동명입니다.
+        실명이 될 수도 있고 활동 닉네임일 수도 있습니다.
+
+    contact:
+      type: string
+      description: |
+        운영진이 빌더에게 연락할 수 있는 연락 수단입니다.
+        이메일, 텔레그램, 디스코드, 전화번호 등
+        실제로 연락 가능한 채널을 입력합니다.
+
+    project_title:
+      type: string
+      description: |
+        제안하는 프로젝트의 이름입니다.
+        반드시 최종 제품 이름일 필요는 없으며,
+        프로젝트를 설명할 수 있는 임시 이름이어도 됩니다.
+
+    project_summary:
+      type: string
+      description: |
+        프로젝트가 무엇인지 한눈에 이해할 수 있도록
+        간단히 설명하는 요약입니다.
+
+        예:
+        - 어떤 문제를 해결하는지
+        - 누구를 위한 제품인지
+        - 무엇을 만들려는지
+
+    builder_background:
+      type: string
+      description: |
+        빌더가 어떤 사람인지 설명하는 배경 정보입니다.
+
+        예:
+        - 개발 경력
+        - 관련 경험
+        - 이전 프로젝트
+        - 현재 직업
+
+        운영진이 빌더의 맥락을 이해하는 데 도움을 주기 위한 정보입니다.
+
+    motivation:
+      type: string
+      description: |
+        왜 이 프로젝트를 만들고 싶은지,
+        그리고 왜 ProProg과 함께 하고 싶은지에 대한 동기입니다.
+
+        단순한 아이디어 설명이 아니라
+        빌더 개인의 문제의식이나 관점을 설명하는 것이 좋습니다.
+
+    project_links:
+      type: array
+      items:
+        type: string
+      description: |
+        프로젝트를 실제로 확인할 수 있는 링크 목록입니다.
+        GitHub, 데모 페이지, 랜딩 페이지, 강의 페이지 등
+        프로젝트의 실체가 있는지 확인하기 위한 정보입니다.
+        아직 없다면 빈 배열로 제출합니다.
+
+    project_type:
+      type: enum
+      options:
+        - saas
+        - developer_tool
+        - library_or_open_source
+        - course_or_education
+        - content_or_media
+        - api_or_platform
+        - other
+      description: |
+        프로젝트 산출물의 유형입니다.
+        유형에 따라 회사가 제공하는 인프라(결제, 유통, 마케팅)의
+        구성이 달라지기 때문에 정확히 선택하는 것이 중요합니다.
+
+    problem_statement:
+      type: string
+      description: |
+        이 프로젝트가 해결하려는 문제입니다.
+        왜 이 프로젝트가 존재해야 하는지를 설명합니다.
+
+        평가 목적:
+        - 시장 필요성
+        - 문제의 강도
+        - 해결 시 잠재적 시장 규모
+
+    economic_model:
+      type: object
+      description: |
+        이 프로젝트가 어떤 방식으로 경제적 가치를 창출하는지 설명합니다.
+        아이디어가 아닌 "돈이 되는 구조"가 있는지 확인하기 위한 필드입니다.
+      properties:
+
+        revenue_model:
+          type: enum
+          options:
+            - subscription
+            - one_time_payment
+            - advertising
+            - course_sales
+            - sponsorship
+            - open_source_services
+            - none_yet
+          description: |
+            프로젝트가 어떤 방식으로 수익을 창출하는지 나타내는 주요 수익 모델입니다.
+
+        pricing_model:
+          type: enum
+          options:
+            - free
+            - freemium
+            - subscription
+            - one_time_payment
+            - usage_based
+            - none_yet
+          description: |
+            현재 적용된 가격 구조입니다.
+            아직 수익화가 없다면 none_yet을 선택합니다.
+
+        price_example:
+          type: string
+          description: |
+            실제 가격 예시입니다.
+            예: "$9/month", "$49 one-time", "무료"
+
+    traction:
+      type: object
+      description: |
+        현재 프로젝트의 시장 검증 수준입니다.
+        회사가 결제망(Tier 2)을 연결할 수 있는지,
+        마케팅 비용(Tier 1)을 투입할 수 있는지 판단하는 핵심 데이터입니다.
+      properties:
+
+        project_stage:
+          type: enum
+          options:
+            - idea
+            - in_development
+            - mvp_released
+            - has_users
+            - generating_revenue
+          description: |
+            현재 프로젝트의 개발 및 운영 단계입니다.
+
+        user_scale:
+          type: enum
+          options:
+            - none
+            - "1-100"
+            - "100-1000"
+            - "1000-10000"
+            - "10000+"
+          description: |
+            현재 사용자 규모입니다.
+            정확한 수치가 아닌 대략적인 범위로 입력합니다.
+
+        revenue_total:
+          type: enum
+          options:
+            - none
+            - "1-1k"
+            - "1k-10k"
+            - "10k+"
+          description: |
+            지금까지 발생한 총 매출 규모입니다.
+            프로젝트의 초기 경제적 검증 수준을 파악하기 위한 정보입니다.
+
+    support_request:
+      type: enum
+      options:
+        - brand_distribution_test
+        - business_infrastructure_support
+        - scaling_support
+        - other
+      description: |
+        빌더가 ProProg 레이블에 합류하려는 주요 이유입니다.
+        빌더가 기대하는 지원 수준을 나타내며, 초기 Tier 판단에 참고됩니다.
+
+        - brand_distribution_test: 브랜드·채널 활용 시장 탐색 (Tier 3 수준)
+        - business_infrastructure_support: 결제·정산 등 운영 인프라 필요 (Tier 2 수준)
+        - scaling_support: 마케팅·선지출 등 성장 지원 필요 (Tier 1 수준)
+
+    ecosystem_fit:
+      type: object
+      description: |
+        ProProg 레이블 생태계와의 시너지 여부를 파악하기 위한 정보입니다.
+      properties:
+
+        target_users:
+          type: enum
+          options:
+            - developers
+            - designers
+            - startups
+            - consumers
+            - enterprises
+            - other
+          description: |
+            이 프로젝트의 주요 사용자층입니다.
+            레이블 포트폴리오 간 교차 판매 가능성 판단에 활용됩니다.
+
+        bundling_potential:
+          type: enum
+          options:
+            - yes
+            - no
+            - not_sure
+          description: |
+            다른 ProProg 프로젝트와 결합 상품(Bundling) 구성 가능성에 대한
+            빌더의 의견입니다.
+
+    risk_disclosure:
+      type: object
+      description: |
+        프로젝트와 관련하여 사전에 공유할 리스크 정보입니다.
+        회사의 브랜드 및 운영 리스크 평가에 참고됩니다.
+      properties:
+
+        legal_or_operational_risk:
+          type: string
+          description: |
+            프로젝트와 관련하여 예상되는 법적, 라이선스, 저작권,
+            고객 분쟁 등 잠재적 리스크가 있다면 사전에 공유합니다.
+            없다면 비워두거나 "없음"으로 작성합니다.

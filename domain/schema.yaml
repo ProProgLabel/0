@@ -1,0 +1,24 @@
+schema:
+  name: ProProg Project Schema
+  version: 1.1
+  description: |
+    ProProg 레이블에서 운영되는 프로젝트의 전체 생명주기와
+    정보 흐름을 정의하기 위한 상위 스키마입니다.
+
+    이 스키마는 다음의 흐름을 전제로 설계되었습니다.
+
+    BuilderSubmission → InternalEvaluation → SupportAgreement → ProjectRecord → ProjectMetrics
+
+    각 YAML 모델은 다음 목적을 가집니다.
+
+    - builder_submission: 빌더가 제출하는 원본 정보
+    - internal_evaluation: 운영진 내부 평가 정보 (4축 점수 + Tier 추천)
+    - support_agreement: ProProg이 실제로 제공하기로 합의한 지원
+    - project_record: 최종적으로 확정된 프로젝트 기록 (Tier 확정 포함)
+    - project_metrics: 합류 이후 성과 추적 데이터 (Tier 승격 판단에 활용)
+    - ownership: 지식재산권 및 수익 분배 구조
+    - project_lifecycle: 프로젝트 단계 정의
+    - metadata: 데이터 관리용 보조 정보
+
+    모든 description 필드는 사람이 읽고 이해할 수 있도록
+    충분히 자세한 한국어 설명으로 작성되어야 합니다.

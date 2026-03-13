@@ -1,0 +1,89 @@
+ProjectRecord:
+  description: |
+    BuilderSubmission, InternalEvaluation, SupportAgreement를
+    종합하여 최종적으로 생성되는 프로젝트 기록입니다.
+
+    이 모델은 ProProg 시스템에서
+    하나의 프로젝트를 대표하는 공식 레코드입니다.
+
+  properties:
+
+    project_id:
+      type: string
+      description: |
+        프로젝트를 식별하기 위한 고유 ID입니다.
+
+    builder_reference:
+      type: string
+      description: |
+        해당 프로젝트를 제안한 빌더를 식별하기 위한 참조 값입니다.
+
+    tier_assigned:
+      type: enum
+      options:
+        - tier0
+        - tier1
+        - tier2
+        - tier3
+      description: |
+        운영진 합의를 통해 최종적으로 부여된 프로젝트 Tier입니다.
+        InternalEvaluation의 recommended_tier를 참고하여 확정합니다.
+
+        - tier3: 브랜드·채널 연계만 제공, 현금 선지출 없음
+        - tier2: 운영 인프라 제공, 현금 선지출 없음
+        - tier1: 마케팅·외주비 등 현금 선지출 포함
+        - tier0: 회사 전략 목적의 직접 수행 프로젝트
+
+    status:
+      type: enum
+      options:
+        - submitted
+        - under_review
+        - accepted
+        - rejected
+        - incubating
+        - fast_tracked
+        - graduated
+        - paused
+        - completed
+      description: |
+        프로젝트의 현재 상태를 나타냅니다.
+
+        - submitted: 빌더가 신청서를 제출한 상태
+        - under_review: 운영진이 검토 중인 상태
+        - accepted: 합류가 확정된 상태
+        - rejected: 검토 후 합류 거절된 상태
+        - incubating: 레이블 내에서 운영 중인 상태
+        - fast_tracked: KPI 달성으로 중도 Tier 승격된 상태
+        - graduated: 독립 사업체로 이전(바이아웃)된 상태
+        - paused: 일시 중단 상태
+        - completed: 계약 종료 상태
+
+    onboarding_date:
+      type: string
+      description: |
+        프로젝트가 레이블에 공식 합류한 날짜입니다.
+        status가 accepted로 전환된 시점을 기록합니다.
+
+    created_at:
+      type: string
+      description: |
+        프로젝트 레코드가 생성된 날짜와 시간입니다.
+
+    notes:
+      type: object
+      description: |
+        프로젝트 관련 운영 메모입니다.
+      properties:
+
+        internal_notes:
+          type: string
+          description: |
+            운영진 내부에서만 공유하는 메모입니다.
+            외부 빌더에게 공개되지 않습니다.
+
+        builder_visible_notes:
+          type: string
+          description: |
+            빌더에게 공유 가능한 코멘트입니다.
+            합류 결정 사유, 기대사항, 주의사항 등을 기록합니다.

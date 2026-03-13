@@ -1,0 +1,19 @@
+Metadata:
+  description: |
+    프로젝트 데이터 관리와 시스템 운영을 위한
+    보조 메타 정보를 기록하는 모델입니다.
+
+    이 정보는 제품 자체보다는
+    데이터 관리와 운영 편의를 위해 존재합니다.
+
+  properties:
+
+    created_by:
+      type: string
+      description: |
+        해당 레코드를 생성한 사용자 또는 시스템을 기록합니다.
+
+    updated_at:
+      type: string
+      description: |
+        마지막 수정 시각을 기록합니다.
