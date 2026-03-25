@@ -1,0 +1,108 @@
+name: Process Builder Submission
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  process:
+    if: contains(github.event.issue.labels.*.name, 'builder-submission')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout ProProgLabel/0
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Parse issue and generate submission.yaml
+        id: parse
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+          ISSUE_CREATED_AT: ${{ github.event.issue.created_at }}
+        run: python3 scripts/parse_submission.py
+
+      - name: Validate submission against schema
+        id: validate
+        run: |
+          python3 scripts/validate.py output/submission.yaml
+          echo "valid=true" >> $GITHUB_OUTPUT
+        continue-on-error: true
+
+      - name: Commit to confidential-documents
+        if: steps.validate.outputs.valid == 'true'
+        env:
+          PAT: ${{ secrets.CONFIDENTIAL_DOCS_PAT }}
+          PROJECT_ID: ${{ steps.parse.outputs.project_id }}
+        run: |
+          git clone https://x-access-token:${PAT}@github.com/on-the-ground/confidential-documents.git conf-docs
+          mkdir -p conf-docs/pipeline/${PROJECT_ID}
+          cp output/submission.yaml conf-docs/pipeline/${PROJECT_ID}/submission.yaml
+          cd conf-docs
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pipeline/${PROJECT_ID}/submission.yaml
+          git commit -m "feat: add builder submission #${{ github.event.issue.number }} (${PROJECT_ID})"
+          git push
+
+      - name: Comment — success
+        if: steps.validate.outputs.valid == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const projectId = "${{ steps.parse.outputs.project_id }}";
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: [
+                "## ✅ 신청이 접수되었습니다",
+                "",
+                `**Project ID:** \`${projectId}\``,
+                "",
+                "내부 검토 후 연락드리겠습니다. 보통 1-2주 내에 연락이 갑니다.",
+                "",
+                "---",
+                "_이 메시지는 자동으로 생성되었습니다._"
+              ].join("\n")
+            });
+            github.rest.issues.addLabels({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              labels: ["pending-review"]
+            });
+
+      - name: Comment — validation failed
+        if: steps.validate.outputs.valid != 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: [
+                "## ❌ 제출 양식에 오류가 있습니다",
+                "",
+                "제출한 데이터가 스키마 검증을 통과하지 못했습니다.",
+                "운영진에게 자동으로 알림이 전달되었습니다.",
+                "",
+                "---",
+                "_이 메시지는 자동으로 생성되었습니다._"
+              ].join("\n")
+            });
+            github.rest.issues.addLabels({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              labels: ["validation-failed"]
+            });

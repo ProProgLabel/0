@@ -12,7 +12,7 @@ schema:
     각 YAML 모델은 다음 목적을 가집니다.
 
     - builder_submission: 빌더가 제출하는 원본 정보
-    - internal_evaluation: 운영진 내부 평가 정보 (4축 점수 + Tier 추천)
+    - internal_evaluation: 운영진 내부 평가 정보 (confidential-documents에서 관리)
     - support_agreement: ProProg이 실제로 제공하기로 합의한 지원
     - project_record: 최종적으로 확정된 프로젝트 기록 (Tier 확정 포함)
     - project_metrics: 합류 이후 성과 추적 데이터 (Tier 승격 판단에 활용)

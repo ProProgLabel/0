@@ -7,7 +7,10 @@ domain/models/*.yaml 을 SSOT로 읽어 인스턴스 파일을 검증합니다.
 
 사용법:
   python3 scripts/validate.py pipeline/proj-001/submission.yaml
-  python3 scripts/validate.py pipeline/proj-001/evaluation.yaml
+
+참고:
+  InternalEvaluation 스키마는 confidential-documents 레포에서 관리됩니다.
+  해당 파일의 검증은 confidential-documents 내부에서 수행하세요.
 """
 
 import sys
@@ -18,11 +21,11 @@ SCHEMA_DIR = Path(__file__).parent.parent / "domain" / "models"
 
 KIND_TO_FILE = {
     "BuilderSubmission": "builder_submission",
-    "InternalEvaluation": "internal_evaluation",
     "SupportAgreement": "support_agreement",
     "ProjectRecord": "project_record",
     "ProjectMetrics": "project_metrics",
     "Ownership": "ownership",
+    # InternalEvaluation: confidential-documents/domain/models/ 에서 관리
 }
 
 # Python 타입 매핑 (boolean은 int의 서브클래스라 별도 처리)

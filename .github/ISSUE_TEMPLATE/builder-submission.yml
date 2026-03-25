@@ -1,0 +1,259 @@
+name: 레이블 합류하기
+description: ProProg 레이블에 프로젝트를 제안합니다. 성실히 작성할수록 빠른 검토가 가능합니다.
+title: "[신청] "
+labels: ["builder-submission"]
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        ## ProProg 레이블 합류 신청
+
+        아래 항목을 읽고 성실히 작성해 주세요.
+        모든 정보는 내부 검토 목적으로만 사용되며 외부에 공개되지 않습니다.
+
+        ---
+
+  - type: markdown
+    attributes:
+      value: "### 빌더 정보"
+
+  - type: input
+    id: builder_name
+    attributes:
+      label: 이름 / 활동명
+      description: 실명이어도 좋고 활동 닉네임이어도 됩니다.
+      placeholder: 홍길동
+    validations:
+      required: true
+
+  - type: input
+    id: contact
+    attributes:
+      label: 연락처
+      description: 실제로 연락 가능한 채널을 입력해 주세요. (이메일, 텔레그램, 디스코드 등)
+      placeholder: telegram @username / email@example.com
+    validations:
+      required: true
+
+  - type: textarea
+    id: builder_background
+    attributes:
+      label: 빌더 소개
+      description: 개발 경력, 관련 경험, 이전 프로젝트 등 운영진이 맥락을 이해하는 데 도움이 되는 정보를 적어주세요.
+      placeholder: |
+        풀스택 개발자 5년차. SaaS 1개 운영 경험 있음.
+        주로 인디 해커 커뮤니티에서 활동 중.
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: "---\n### 프로젝트 기본 정보"
+
+  - type: input
+    id: project_title
+    attributes:
+      label: 프로젝트 이름
+      description: 최종 이름이 아니어도 됩니다. 임시 이름도 괜찮습니다.
+      placeholder: DevLog SaaS
+    validations:
+      required: true
+
+  - type: dropdown
+    id: project_type
+    attributes:
+      label: 프로젝트 유형
+      description: 유형에 따라 제공되는 인프라(결제, 유통, 마케팅) 구성이 달라집니다.
+      options:
+        - saas
+        - developer_tool
+        - library_or_open_source
+        - course_or_education
+        - content_or_media
+        - api_or_platform
+        - other
+    validations:
+      required: true
+
+  - type: textarea
+    id: project_summary
+    attributes:
+      label: 프로젝트 요약
+      description: 어떤 문제를 해결하는지, 누구를 위한 제품인지, 무엇을 만들려는지 한눈에 이해할 수 있게 작성해 주세요.
+      placeholder: 개발자가 Git 커밋 히스토리를 기반으로 주간 작업 일지를 자동 생성해주는 SaaS입니다.
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem_statement
+    attributes:
+      label: 해결하려는 문제
+      description: 왜 이 프로젝트가 존재해야 하는지 설명해 주세요. 시장 필요성과 문제의 강도가 명확할수록 좋습니다.
+      placeholder: |
+        개발자는 작업 일지를 작성할 시간이 없습니다.
+        그러나 팀장이나 클라이언트는 주간 보고를 요구합니다.
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: 지원 동기
+      description: 왜 이 프로젝트를 만들고 싶은지, 왜 ProProg과 함께 하고 싶은지 적어주세요. 단순 아이디어 설명보다 개인의 문제의식이나 관점이 담기면 더 좋습니다.
+      placeholder: 직접 쓰고 싶어서 만들었는데 주변에서도 반응이 와서 제대로 성장시키고 싶습니다.
+    validations:
+      required: true
+
+  - type: textarea
+    id: project_links
+    attributes:
+      label: 프로젝트 링크 (줄바꿈으로 구분)
+      description: GitHub, 데모, 랜딩 페이지 등 프로젝트의 실체를 확인할 수 있는 링크입니다. 아직 없으면 비워두세요.
+      placeholder: |
+        https://github.com/example/project
+        https://project.example.com
+
+  - type: markdown
+    attributes:
+      value: "---\n### 수익 구조"
+
+  - type: dropdown
+    id: revenue_model
+    attributes:
+      label: 수익 모델
+      description: 어떤 방식으로 수익을 창출하는지 선택해 주세요.
+      options:
+        - subscription
+        - one_time_payment
+        - advertising
+        - course_sales
+        - sponsorship
+        - open_source_services
+        - none_yet
+    validations:
+      required: true
+
+  - type: dropdown
+    id: pricing_model
+    attributes:
+      label: 가격 구조
+      description: 현재 적용된 가격 구조를 선택해 주세요. 아직 수익화가 없다면 none_yet을 선택하세요.
+      options:
+        - free
+        - freemium
+        - subscription
+        - one_time_payment
+        - usage_based
+        - none_yet
+    validations:
+      required: true
+
+  - type: input
+    id: price_example
+    attributes:
+      label: 가격 예시
+      description: 실제 가격 예시가 있다면 입력해 주세요.
+      placeholder: "$9/month (Pro), 무료 플랜 포함"
+
+  - type: markdown
+    attributes:
+      value: "---\n### 현재 트랙션"
+
+  - type: dropdown
+    id: project_stage
+    attributes:
+      label: 개발 단계
+      options:
+        - idea
+        - in_development
+        - mvp_released
+        - has_users
+        - generating_revenue
+    validations:
+      required: true
+
+  - type: dropdown
+    id: user_scale
+    attributes:
+      label: 사용자 규모
+      description: 정확한 수치가 아닌 대략적인 범위로 선택해 주세요.
+      options:
+        - none
+        - 1-100
+        - 100-1000
+        - 1000-10000
+        - 10000+
+    validations:
+      required: true
+
+  - type: dropdown
+    id: revenue_total
+    attributes:
+      label: 총 매출 규모 (USD 기준)
+      description: 지금까지 발생한 총 매출 규모입니다.
+      options:
+        - none
+        - 1-1k
+        - 1k-10k
+        - 10k+
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: "---\n### ProProg과의 핏"
+
+  - type: dropdown
+    id: support_request
+    attributes:
+      label: 원하는 지원 유형
+      description: |
+        ProProg 레이블에 합류하려는 주요 이유를 선택해 주세요.
+        - brand_distribution_test: 브랜드·채널 활용 시장 탐색
+        - business_infrastructure_support: 결제·정산 등 운영 인프라 필요
+        - scaling_support: 마케팅·선지출 등 성장 지원 필요
+      options:
+        - brand_distribution_test
+        - business_infrastructure_support
+        - scaling_support
+        - other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: target_users
+    attributes:
+      label: 주요 사용자층
+      options:
+        - developers
+        - designers
+        - startups
+        - consumers
+        - enterprises
+        - other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: bundling_potential
+    attributes:
+      label: 다른 ProProg 프로젝트와의 번들링 가능성
+      description: 레이블 내 다른 제품과 결합 상품 구성이 가능할 것 같은지 의견을 주세요.
+      options:
+        - "yes"
+        - "no"
+        - not_sure
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: "---\n### 리스크 공유"
+
+  - type: textarea
+    id: legal_or_operational_risk
+    attributes:
+      label: 리스크 사전 공유
+      description: 법적, 라이선스, 저작권, 고객 분쟁 등 잠재적 리스크가 있다면 미리 공유해 주세요. 없다면 비워두세요.
+      placeholder: 없음
