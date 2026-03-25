@@ -162,7 +162,7 @@ BuilderSubmission:
         user_scale:
           type: enum
           options:
-            - none
+            - not_yet
             - "1-100"
             - "100-1000"
             - "1000-10000"
@@ -174,7 +174,7 @@ BuilderSubmission:
         revenue_total:
           type: enum
           options:
-            - none
+            - not_yet
             - "1-1k"
             - "1k-10k"
             - "10k+"

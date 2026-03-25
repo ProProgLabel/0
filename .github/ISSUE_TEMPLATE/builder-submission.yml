@@ -179,7 +179,7 @@ body:
       label: 사용자 규모
       description: 정확한 수치가 아닌 대략적인 범위로 선택해 주세요.
       options:
-        - none
+        - not_yet
         - 1-100
         - 100-1000
         - 1000-10000
@@ -193,7 +193,7 @@ body:
       label: 총 매출 규모 (USD 기준)
       description: 지금까지 발생한 총 매출 규모입니다.
       options:
-        - none
+        - not_yet
         - 1-1k
         - 1k-10k
         - 10k+
