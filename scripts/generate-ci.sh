@@ -85,16 +85,6 @@ cleanup() {
 trap cleanup EXIT
 
 # ============================================================
-# 변수 치환
-# ============================================================
-print_info "YAML 변수 치환 중..."
-
-SUBSTITUTED_MD="$TEMP_DIR/ci-substituted.md"
-python3 "$SCRIPTS_DIR/substitute_vars.py" "$YAML_FILE" "$TEMPLATES_DIR/08-ci.md" --document-id "$DOCUMENT_ID" > "$SUBSTITUTED_MD"
-
-print_success "변수 치환 완료"
-
-# ============================================================
 # PDF 생성
 # ============================================================
 print_info "정관 PDF 생성 중..."
@@ -109,7 +99,7 @@ with open('$MERGED_METADATA', 'w') as f:
     yaml.dump(data, f, allow_unicode=True, default_flow_style=False)
 "
 
-pandoc "$SUBSTITUTED_MD" \
+pandoc "$TEMPLATES_DIR/08-ci.md" \
     --from=markdown \
     --to=pdf \
     --pdf-engine=xelatex \

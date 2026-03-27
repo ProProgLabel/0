@@ -1,1 +1,25 @@
-{"image":"mcr.microsoft.com/devcontainers/base:ubuntu"}
+{
+  "name": "Python & Poetry Dev Environment",
+  // 💡 질문하신 이미지를 그대로 사용합니다 (최신 버전 파이썬 자동 매칭)
+  "image": "mcr.microsoft.com/devcontainers/python",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "installPoetry": true
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+        "python.terminal.activateEnvInSelectedTerminal": true
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff" 
+      ]
+    }
+  },
+  "updateContentCommand": "poetry config virtualenvs.in-project true && poetry install",
+  "remoteUser": "vscode"
+}
