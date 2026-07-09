@@ -36,7 +36,8 @@ $resolution.result$
 
 | 주주 성명 | 주식 수 (지분율) | 서명 / 날인 |
 |----------|-----------------|------------|
-| $shareholder_resolution.shareholder_name$ | $shareholder_resolution.shareholder_shares$주 ($shareholder_resolution.shareholder_percentage$%) | (인) |
+$#shareholders$| $name$ | $shares$주 ($percentage$%) | (인) |
+$/shareholders$
 
 _※ 주주가 여러 명인 경우 모든 주주가 서명해야 합니다._
 
