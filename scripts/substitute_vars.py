@@ -47,6 +47,18 @@ def apply_particle(word, particle_name):
         return word + pair[0]
     return word + pair[1]
 
+def format_scalar(value):
+    """Render a resolved YAML value as text. Numbers (int/float, but not
+    bool, which is a Python int subclass) get thousands-separator commas
+    (1000000 -> "1,000,000"); everything else is just str()'d. This applies
+    everywhere a $var.path$ resolves to a number, across every document
+    template, since it's the shared substitution engine."""
+    if isinstance(value, bool):
+        return str(value)
+    if isinstance(value, (int, float)):
+        return f'{value:,}'
+    return str(value)
+
 def get_nested_value(data, path):
     """Get value from nested dictionary using dot notation."""
     keys = path.split('.')
@@ -56,20 +68,39 @@ def get_nested_value(data, path):
             value = value[key]
         else:
             return f"$${path}$$"  # Return unchanged if not found
-    return str(value)
+    return format_scalar(value)
+
+def get_raw_value(data, path):
+    """Like get_nested_value, but returns the raw object (e.g. a list) instead
+    of a string, or None if the path doesn't resolve."""
+    keys = path.split('.')
+    value = data
+    for key in keys:
+        if isinstance(value, dict) and key in value:
+            value = value[key]
+        else:
+            return None
+    return value
 
 PARTICLE_NAMES = '|'.join(PARTICLES.keys())
 
-def substitute_variables(markdown_content, yaml_data):
+# Matches: $var.path$, $var.path | default: "val"$, $var.path | obj$
+SCALAR_PATTERN = (
+    r'\$([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)'
+    r'(?:\s*\|\s*(?:default:\s*"([^"]*)"|(' + PARTICLE_NAMES + r')))?'
+    r'\$'
+)
+
+# Matches repeat blocks: $#shareholders$ ... $/shareholders$
+LOOP_PATTERN = re.compile(
+    r'\$#([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)\$(.*?)\$/\1\$',
+    re.DOTALL
+)
+
+def substitute_scalars(markdown_content, yaml_data):
     """Replace all $variable.path$ with values from YAML, including filters.
     Runs multiple passes to resolve nested variables (e.g. YAML values that
-    themselves contain $variable$ references)."""
-    # Matches: $var.path$, $var.path | default: "val"$, $var.path | obj$
-    pattern = (
-        r'\$([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)'
-        r'(?:\s*\|\s*(?:default:\s*"([^"]*)"|(' + PARTICLE_NAMES + r')))?'
-        r'\$'
-    )
+    themselves contain $variable$ references). Does not expand loop blocks."""
 
     def replacer(match):
         var_path = match.group(1)
@@ -91,11 +122,40 @@ def substitute_variables(markdown_content, yaml_data):
     result = markdown_content
     max_passes = 5
     for _ in range(max_passes):
-        new_result = re.sub(pattern, replacer, result)
+        new_result = re.sub(SCALAR_PATTERN, replacer, result)
         if new_result == result:
             break
         result = new_result
     return result
+
+def expand_loops(content, yaml_data):
+    """Expand $#path$...$/path$ blocks by repeating the inner template once
+    per item in the list at `path`, with each item's own fields addressable
+    as bare $field$ variables (falling back to the outer scope for anything
+    not found on the item itself, e.g. $document.date$)."""
+
+    def replacer(match):
+        path = match.group(1)
+        block = match.group(2)
+        items = get_raw_value(yaml_data, path)
+        if not isinstance(items, list):
+            return ''
+
+        rendered = []
+        for item in items:
+            scope = dict(yaml_data)
+            if isinstance(item, dict):
+                scope.update(item)
+            rendered.append(substitute_scalars(block, scope))
+        return ''.join(rendered)
+
+    return LOOP_PATTERN.sub(replacer, content)
+
+def substitute_variables(markdown_content, yaml_data):
+    """Expand $#list$...$/list$ repeat blocks, then replace all remaining
+    $variable.path$ tokens (including filters) with values from YAML."""
+    content = expand_loops(markdown_content, yaml_data)
+    return substitute_scalars(content, yaml_data)
 
 def main():
     if len(sys.argv) < 3:
