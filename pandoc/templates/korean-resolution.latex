@@ -197,21 +197,11 @@ $endif$
 $body$
 
 % ============================================================
-% 회사 서명란
+% 결의 확인 문구
 % ============================================================
-\newpage
-
-\vspace{3em}
-\begin{center}
-\textbf{\large $document.date$}
-\end{center}
-
 \vspace{2em}
 \begin{center}
-\begin{tabular}{ll}
-\textbf{회사명} & $company.name$ \\[0.8em]
-\textbf{대표이사} & $company.representative$ \hspace{3em} (인) \\
-\end{tabular}
+위와 같이 주주 전원이 서면으로 결의함.
 \end{center}
 
 \end{document}
