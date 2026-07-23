@@ -2,7 +2,7 @@
 # ProProg 계약서 생성 Makefile
 # ============================================================
 
-.PHONY: help plsa annex resolution position ci registry clean install-deps check
+.PHONY: help plsa annex resolution position ci registry guide clean install-deps check
 
 # 기본 타겟: help 메시지 표시
 help:
@@ -17,6 +17,7 @@ help:
 	@echo "  make position <yaml 경로>      - 공식 입장서 생성"
 	@echo "  make ci <yaml 경로>            - 정관 생성"
 	@echo "  make registry <yaml 경로>      - 주주명부 생성"
+	@echo "  make guide <yaml 경로>         - 운영 가이드 생성"
 	@echo "  make clean                     - 생성된 파일 정리"
 	@echo "  make check                     - 필수 도구 설치 확인"
 	@echo "  make install-deps              - 필수 도구 설치 (Ubuntu/Debian)"
@@ -29,6 +30,7 @@ help:
 	@echo "  make position documents/PROPROG-POSITION-2026-001.yaml"
 	@echo "  make ci documents/OTG-CI-2026-001.yaml"
 	@echo "  make registry documents/OTG-SHR-2026-001.yaml"
+	@echo "  make guide documents/PROPROG-GUIDE-2026-001.yaml"
 	@echo ""
 
 # PLSA 계약서 생성
@@ -84,6 +86,15 @@ registry:
 		exit 1; \
 	fi
 	@./scripts/generate-registry.sh $(filter-out registry,$(MAKECMDGOALS))
+
+# 운영 가이드 생성
+guide:
+	@if [ -z "$(filter-out guide,$(MAKECMDGOALS))" ]; then \
+		echo "YAML 파일 경로를 지정해주세요."; \
+		echo "예시: make guide documents/PROPROG-GUIDE-2026-001.yaml"; \
+		exit 1; \
+	fi
+	@./scripts/generate-guide.sh $(filter-out guide,$(MAKECMDGOALS))
 
 # YAML 경로를 make 타겟으로 인식시키되 아무것도 하지 않음
 %:
