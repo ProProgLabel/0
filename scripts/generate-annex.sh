@@ -57,13 +57,16 @@ OUTPUT_DIR="$(dirname "$YAML_FILE")/generated"
 # 출력 파일명: YAML 파일명에서 확장자를 제거하고 .pdf로
 YAML_BASENAME="$(basename "$YAML_FILE" .yaml)"
 GIT_HASH=$(git -C "$PROJECT_ROOT" rev-parse --short HEAD 2>/dev/null || echo "unknown")
-OUTPUT_PDF="$OUTPUT_DIR/${YAML_BASENAME}_${GIT_HASH}.pdf"
+DOCS_GIT_HASH=$(git -C "$PROJECT_ROOT/documents" rev-parse --short HEAD 2>/dev/null || echo "unknown")
+OUTPUT_PDF="$OUTPUT_DIR/${YAML_BASENAME}_${GIT_HASH}_${DOCS_GIT_HASH}.pdf"
 
 DOCUMENT_ID="$YAML_BASENAME"
 
 print_info "프로젝트 루트: $PROJECT_ROOT"
 print_info "YAML 파일: $YAML_FILE"
 print_info "문서번호: $DOCUMENT_ID"
+print_info "루트 Git 해시: $GIT_HASH"
+print_info "documents Git 해시: $DOCS_GIT_HASH"
 print_info "출력 PDF: $OUTPUT_PDF"
 
 # ============================================================
