@@ -45,6 +45,7 @@ PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SCRIPTS_DIR="$PROJECT_ROOT/scripts"
 TEMPLATES_DIR="$PROJECT_ROOT/templates"
 PANDOC_TEMPLATES_DIR="$PROJECT_ROOT/pandoc/templates"
+source "$SCRIPTS_DIR/git-hashes.sh"
 
 # 절대 경로로 변환
 if [[ "$YAML_FILE" != /* ]]; then
@@ -56,8 +57,7 @@ OUTPUT_DIR="$(dirname "$YAML_FILE")/generated"
 
 # 출력 파일명: YAML 파일명에서 확장자를 제거하고 .pdf로
 YAML_BASENAME="$(basename "$YAML_FILE" .yaml)"
-GIT_HASH=$(git -C "$PROJECT_ROOT" rev-parse --short HEAD 2>/dev/null || echo "unknown")
-DOCS_GIT_HASH=$(git -C "$PROJECT_ROOT/documents" rev-parse --short HEAD 2>/dev/null || echo "unknown")
+set_git_hashes
 OUTPUT_PDF="$OUTPUT_DIR/${YAML_BASENAME}_${GIT_HASH}_${DOCS_GIT_HASH}.pdf"
 
 DOCUMENT_ID="$YAML_BASENAME"
