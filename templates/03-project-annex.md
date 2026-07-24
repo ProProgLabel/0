@@ -18,6 +18,9 @@ PLSA가 Major 개정되는 경우, 기존 Annex는 해당 종료일까지 유효
 - **프로젝트명:** $project.name$
 - **프로젝트 등급:** Tier $project.tier$ ($project.tier_description$)
 - **수행 기간:** $project.start_date$ ~ $project.end_date$
+$if(project.minimum_commitment_months)$
+- **최소 유지 기간:** $project.minimum_commitment_months$개월 (Tier 0/1 필수, 기산일: PLSA 제2조의2 Tier 0/1 개시일)
+$endif$
 - **주요 산출물:** $project.deliverables$
 
 계약 및 프로젝트 기간은 PLSA 제19조, 제20조를 따름
@@ -53,6 +56,9 @@ PLSA 제9조에 따름
 ---
 
 ## 특약 사항
+
+### 최소 유지 기간
+본 프로젝트의 최소 유지 기간은 위 프로젝트 개요에 기재된 기간으로 하며, PLSA 제2조의2에서 정한 Tier 0/1 개시일로부터 기산한다. 최소 유지 기간 중에는 계약의 갱신 여부와 무관하게 PLSA 제12조, 제16조, 제17조에 따른 회사의 독점적 유통권 및 정산 권리가 유지된다.
 
 ### 고속 승격 (Fast-Track Promotion) 
 본 프로젝트가 수행 기간 중 회사와 빌더가 사전에 합의한 KPI 기준을 충족할 경우, 회사는 다음 반기까지 기다리지 않고 상위 Tier에 해당하는 예산 및 인프라를 합리적으로 필요한 범위 내에서 지원하며, 이를 반영한 부속 합의서를 다시 작성한다. 

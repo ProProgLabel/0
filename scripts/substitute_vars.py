@@ -91,6 +91,12 @@ SCALAR_PATTERN = (
     r'\$'
 )
 
+# Matches conditional blocks: $if(project.field)$ ... $endif$
+IF_PATTERN = re.compile(
+    r'\$if\(([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)\)\$(.*?)\$endif\$',
+    re.DOTALL
+)
+
 # Matches repeat blocks: $#shareholders$ ... $/shareholders$
 LOOP_PATTERN = re.compile(
     r'\$#([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)\$(.*?)\$/\1\$',
@@ -151,10 +157,21 @@ def expand_loops(content, yaml_data):
 
     return LOOP_PATTERN.sub(replacer, content)
 
+def expand_conditionals(content, yaml_data):
+    """Include conditional blocks when their YAML path has a non-null value."""
+
+    def replacer(match):
+        path = match.group(1)
+        value = get_raw_value(yaml_data, path)
+        return match.group(2) if value is not None else ''
+
+    return IF_PATTERN.sub(replacer, content)
+
 def substitute_variables(markdown_content, yaml_data):
     """Expand $#list$...$/list$ repeat blocks, then replace all remaining
     $variable.path$ tokens (including filters) with values from YAML."""
     content = expand_loops(markdown_content, yaml_data)
+    content = expand_conditionals(content, yaml_data)
     return substitute_scalars(content, yaml_data)
 
 def main():
