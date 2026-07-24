@@ -91,7 +91,7 @@ SCALAR_PATTERN = (
     r'\$'
 )
 
-# Matches conditional blocks: $if(project.field)$ ... $endif$
+# Matches conditional blocks: $if(project.field)$ ... [$else$ ...] $endif$
 IF_PATTERN = re.compile(
     r'\$if\(([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)\)\$(.*?)\$endif\$',
     re.DOTALL
@@ -158,12 +158,18 @@ def expand_loops(content, yaml_data):
     return LOOP_PATTERN.sub(replacer, content)
 
 def expand_conditionals(content, yaml_data):
-    """Include conditional blocks when their YAML path has a non-null value."""
+    """Expand conditional blocks with optional $else$ branches.
+
+    A path is considered present when it resolves to a non-None YAML value.
+    """
 
     def replacer(match):
         path = match.group(1)
         value = get_raw_value(yaml_data, path)
-        return match.group(2) if value is not None else ''
+        true_branch, separator, false_branch = match.group(2).partition('$else$')
+        if value is not None:
+            return true_branch
+        return false_branch if separator else ''
 
     return IF_PATTERN.sub(replacer, content)
 

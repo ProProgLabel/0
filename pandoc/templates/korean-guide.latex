@@ -37,6 +37,7 @@
 \usepackage{longtable}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{calc}
 \usepackage{multirow}
 \usepackage{enumitem}
 
