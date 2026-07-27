@@ -83,25 +83,26 @@ $endif$
 % 제목 및 섹션 스타일
 % ============================================================
 \usepackage{titlesec}
+\setcounter{secnumdepth}{0}
 
-% 장(Chapter) 스타일 - 한글 번호 형식
+% 장(Chapter) 스타일 - 번호 없이 출력
 \titleformat{\section}
   {\normalfont\Large\bfseries\color{black}}
-  {\thesection.}
+  {}
   {0.5em}
   {}
 
-% 절(Section) 스타일 - 한글 번호 형식
+% 절(Section) 스타일 - 번호 없이 출력
 \titleformat{\subsection}
   {\normalfont\large\bfseries}
-  {\thesubsection.}
+  {}
   {0.5em}
   {}
 
-% 항(Paragraph) 스타일
+% 항(Paragraph) 스타일 - 번호 없이 출력
 \titleformat{\subsubsection}
   {\normalfont\normalsize\bfseries}
-  {\thesubsubsection.}
+  {}
   {0.5em}
   {}
 

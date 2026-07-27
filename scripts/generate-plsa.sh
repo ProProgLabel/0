@@ -167,7 +167,6 @@ pandoc "$SUBSTITUTED_MD" \
     --metadata-file="$MERGED_METADATA" \
     --toc \
     --toc-depth=3 \
-    --number-sections \
     --output="$OUTPUT_PDF" \
     --verbose
 
