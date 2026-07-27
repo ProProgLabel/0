@@ -40,7 +40,7 @@ plsa:
 		echo "예시: make plsa documents/PROPROG-PLSA-2026-001.yaml"; \
 		exit 1; \
 	fi
-	@./scripts/generate-plsa.sh $(filter-out plsa,$(MAKECMDGOALS))
+	@bash ./scripts/generate-plsa.sh $(filter-out plsa,$(MAKECMDGOALS))
 
 # 프로젝트 부속 합의서(Annex) 생성
 annex:
@@ -49,7 +49,7 @@ annex:
 		echo "예시: make annex documents/PROPROG-ANNEX-2026-001.yaml"; \
 		exit 1; \
 	fi
-	@./scripts/generate-annex.sh $(filter-out annex,$(MAKECMDGOALS))
+	@bash ./scripts/generate-annex.sh $(filter-out annex,$(MAKECMDGOALS))
 
 # 주주결의서 생성
 resolution:
@@ -58,7 +58,7 @@ resolution:
 		echo "예시: make resolution documents/PROPROG-RES-2026-001.yaml"; \
 		exit 1; \
 	fi
-	@./scripts/generate-resolution.sh $(filter-out resolution,$(MAKECMDGOALS))
+	@bash ./scripts/generate-resolution.sh $(filter-out resolution,$(MAKECMDGOALS))
 
 # 공식 입장서 생성
 position:
@@ -67,7 +67,7 @@ position:
 		echo "예시: make position documents/PROPROG-POSITION-2026-001.yaml"; \
 		exit 1; \
 	fi
-	@./scripts/generate-position.sh $(filter-out position,$(MAKECMDGOALS))
+	@bash ./scripts/generate-position.sh $(filter-out position,$(MAKECMDGOALS))
 
 # 정관 생성
 ci:
@@ -76,7 +76,7 @@ ci:
 		echo "예시: make ci documents/OTG-CI-2026-001.yaml"; \
 		exit 1; \
 	fi
-	@./scripts/generate-ci.sh $(filter-out ci,$(MAKECMDGOALS))
+	@bash ./scripts/generate-ci.sh $(filter-out ci,$(MAKECMDGOALS))
 
 # 주주명부 생성
 registry:
@@ -85,7 +85,7 @@ registry:
 		echo "예시: make registry documents/OTG-SHR-2026-001.yaml"; \
 		exit 1; \
 	fi
-	@./scripts/generate-registry.sh $(filter-out registry,$(MAKECMDGOALS))
+	@bash ./scripts/generate-registry.sh $(filter-out registry,$(MAKECMDGOALS))
 
 # 운영 가이드 생성
 guide:
@@ -94,7 +94,7 @@ guide:
 		echo "예시: make guide documents/PROPROG-GUIDE-2026-001.yaml"; \
 		exit 1; \
 	fi
-	@./scripts/generate-guide.sh $(filter-out guide,$(MAKECMDGOALS))
+	@bash ./scripts/generate-guide.sh $(filter-out guide,$(MAKECMDGOALS))
 
 # YAML 경로를 make 타겟으로 인식시키되 아무것도 하지 않음
 %:
